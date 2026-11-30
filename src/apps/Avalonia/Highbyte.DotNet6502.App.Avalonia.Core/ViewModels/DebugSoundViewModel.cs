@@ -10,7 +10,8 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using NAudio.Wave;
 using NAudio.Wave.SampleProviders;
-using ReactiveUI;
+using ReactiveUI.Binding.Reactive;
+using ReactiveUI.Reactive;
 
 namespace Highbyte.DotNet6502.App.Avalonia.Core.ViewModels;
 
@@ -449,15 +450,17 @@ public class DebugSoundViewModel : ViewModelBase
             WaveFormat = WaveFormat.CreateIeeeFloatWaveFormat(48000, 1);
         }
 
-        public int Read(byte[] buffer, int offset, int count)
+        private int _sampleIndex;
+
+        public int Read(Span<byte> buffer)
         {
-            for (int i = 0; i < count / 4; i++)
+            var samples = System.Runtime.InteropServices.MemoryMarshal.Cast<byte, float>(buffer);
+            for (var i = 0; i < samples.Length; i++)
             {
-                float sample = (float)Math.Sin((2 * Math.PI * 440 * i) / WaveFormat.SampleRate);
-                buffer[i * 4] = buffer[i * 4 + 2] = (byte)(sample * byte.MaxValue);
-                buffer[i * 4 + 1] = buffer[i * 4 + 3] = (byte)(sample * byte.MaxValue);
+                samples[i] = (float)Math.Sin(2 * Math.PI * 440 * _sampleIndex / WaveFormat.SampleRate);
+                _sampleIndex = (_sampleIndex + 1) % WaveFormat.SampleRate;
             }
-            return count;
+            return samples.Length * sizeof(float);
         }
     }
     // ------------------------------------------------------------------

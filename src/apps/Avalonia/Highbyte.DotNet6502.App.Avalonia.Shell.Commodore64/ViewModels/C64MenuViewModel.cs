@@ -25,7 +25,8 @@ using Highbyte.DotNet6502.Systems.Commodore64.Sharing;
 using Highbyte.DotNet6502.Systems.Commodore64.TimerAndPeripheral.DiskDrive.Download;
 using Highbyte.DotNet6502.Utils;
 using Microsoft.Extensions.Logging;
-using ReactiveUI;
+using ReactiveUI.Binding.Reactive;
+using ReactiveUI.Reactive;
 
 namespace Highbyte.DotNet6502.App.Avalonia.Shell.Commodore64.ViewModels;
 
@@ -158,11 +159,11 @@ public class C64MenuViewModel : ViewModelBase, ISystemMenuContributor
             RxSchedulers.MainThreadScheduler);
 
         var canChangeCartridge = _avaloniaHostApp
-            .WhenAnyValue(x => x.SelectedSystemName, x => x.EmulatorState)
+            .WhenAnyValue(x => x.SelectedSystemName, x => x.EmulatorState, (name, _) => name)
             .CombineLatest(
                 this.WhenAnyValue(x => x.IsCartridgeOperationInProgress),
-                (systemAndState, inProgress) =>
-                    string.Equals(systemAndState.Item1, C64.SystemName, StringComparison.OrdinalIgnoreCase)
+                (systemName, inProgress) =>
+                    string.Equals(systemName, C64.SystemName, StringComparison.OrdinalIgnoreCase)
                     && !inProgress);
 
         AttachCartridgeImageCommand = ReactiveCommandHelper.CreateSafeCommand(

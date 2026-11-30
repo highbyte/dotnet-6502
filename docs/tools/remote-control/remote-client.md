@@ -182,7 +182,7 @@ dotnet run --project src/apps/Highbyte.DotNet6502.App.RemoteClient -- --help
 
 # Or build and add to PATH
 dotnet build src/apps/Highbyte.DotNet6502.App.RemoteClient -c Release
-# binary: src/apps/Highbyte.DotNet6502.App.RemoteClient/bin/Release/net10.0/Highbyte.DotNet6502.App.RemoteClient
+# binary: src/apps/Highbyte.DotNet6502.App.RemoteClient/bin/Release/net11.0/Highbyte.DotNet6502.App.RemoteClient
 ```
 
 ---

@@ -9,7 +9,7 @@ using Highbyte.DotNet6502.Systems;
 using Highbyte.DotNet6502.Utils;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
-using ReactiveUI;
+using ReactiveUI.Reactive;
 
 namespace Highbyte.DotNet6502.App.Avalonia.Core.ViewModels;
 

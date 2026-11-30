@@ -6,13 +6,13 @@ Requirements and local development setup.
 
 - Windows, Linux, or Mac.
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) 10.0.401 or a later
-  10.0.4xx patch installed, as specified in `global.json`.
+- [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0) 11.0.100 or a later
+  11.0.1xx patch installed, as specified in `global.json`.
 
 - *Browser project specifics:* To enable build of the browser projects in the solution (Blazor WASM and Avalonia Browser), install the WebAssembly build tools:
     - In the command prompt, change current directory to where the repo is checked out, and run `dotnet workload restore`.
-    - Or if you prefer, in Visual Studio Installer, add the component ".NET 10.0 WebAssembly Build Tools".
-    - For more info about the WebAssembly build tools, see the [.NET tooling documentation](https://learn.microsoft.com/en-us/aspnet/core/blazor/tooling?view=aspnetcore-10.0&pivots=windows#net-webassembly-build-tools).
+    - Or if you prefer, in Visual Studio Installer, add the component ".NET 11.0 WebAssembly Build Tools".
+    - For more info about the WebAssembly build tools, see the [.NET tooling documentation](https://learn.microsoft.com/en-us/aspnet/core/blazor/tooling?view=aspnetcore-11.0&pivots=windows#net-webassembly-build-tools).
 
 - Develop in:
     - VSCode (Windows, Linux, Mac)
@@ -116,7 +116,7 @@ Programs are started at the address of their BASIC stub's `SYS` statement, which
 
 A [Playwright](https://playwright.dev/) suite under `tests/wasm-smoke/` publishes the Blazor WASM and Avalonia Browser apps with the same Release/AOT flags as the GitHub Pages release workflow, then verifies the published `wwwroot` boots in headless Chromium and that the system plug-ins are discovered. Catches trim/AOT-only regressions (missing trim roots, plug-in assemblies dropped from the bundle, ...) that `dotnet build` / `dotnet test` do not exercise.
 
-Requires a .NET 10 SDK with the `wasm-tools` workload installed (see [Requirements](#requirements)) and [Node.js](https://nodejs.org/) (used to drive Playwright).
+Requires a .NET 11 SDK with the `wasm-tools` workload installed (see [Requirements](#requirements)) and [Node.js](https://nodejs.org/) (used to drive Playwright).
 
 A wrapper script publishes and runs the matching spec end-to-end:
 

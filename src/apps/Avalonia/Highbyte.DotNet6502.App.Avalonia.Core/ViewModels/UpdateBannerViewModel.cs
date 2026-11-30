@@ -3,7 +3,7 @@ using System.Reactive;
 using System.Threading.Tasks;
 using Avalonia.Media;
 using Highbyte.DotNet6502.App.Avalonia.Core.Services;
-using ReactiveUI;
+using ReactiveUI.Reactive;
 
 namespace Highbyte.DotNet6502.App.Avalonia.Core.ViewModels;
 

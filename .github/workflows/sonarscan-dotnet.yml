@@ -74,7 +74,7 @@ jobs:
             tests/Highbyte.DotNet6502.Tests/Browser/*.test.cjs
 
       # Runs a single command using the runners shell
-      - name: SonarScanner for .NET 10 with pull request decoration support
+      - name: SonarScanner for .NET 11 with pull request decoration support
         uses: highbyte/sonarscan-dotnet@8642efb8793ae4a89bd1e6cdf0a1aef1e582f9bb # v2.5.1
         with:
           # The key of the SonarQube project
@@ -85,12 +85,12 @@ jobs:
           sonarOrganization: highbyte
           # The scanner container bundles an older SDK. Install the global.json SDK
           # inside that container; a host setup-dotnet step cannot update its SDK.
-          # SHA-512 is from Microsoft's .NET 10 release metadata for linux-x64.
+          # SHA-512 is from Microsoft's .NET 11 release metadata for linux-x64.
           dotnetPreBuildCmd: >-
             curl --fail --location --retry 3
-            https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.401/dotnet-sdk-10.0.401-linux-x64.tar.gz
+            https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100/dotnet-sdk-11.0.100-linux-x64.tar.gz
             --output /tmp/dotnet-sdk.tar.gz
-            && echo '51c8b999af9e8dd9998c9edc5944e19a90788862068acd38694e098889054ce8c23d4f0c5cccfa16bf187d044562359e5ee69a9f8ad0bbe913ba90311fbce25b  /tmp/dotnet-sdk.tar.gz' | sha512sum --check --status
+            && echo '1bec9cca2ec689b1e80245b84f2b53c9441d1aa6daccf2ceb27490768bffa95954fa585bd275def31069d874d543d9ba9e6591fe9ade2dbd9f34ec5c0fd0050c  /tmp/dotnet-sdk.tar.gz' | sha512sum --check --status
             && tar --extract --gzip --file /tmp/dotnet-sdk.tar.gz --directory /usr/share/dotnet
           # Optional command arguments to 'dotnet build'
           dotnetBuildArguments: ./tests/Highbyte.DotNet6502.Tests

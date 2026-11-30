@@ -8,7 +8,7 @@ public static class OptionCommands
 {
     public static Command ConfigureOptions(this Command rootCommand, MonitorBase monitor, MonitorVariables monitorVariables)
     {
-        rootCommand.AddCommand(BuildOptionsCommand(monitor, monitorVariables));
+        rootCommand.Add(BuildOptionsCommand(monitor, monitorVariables));
         return rootCommand;
     }
 
@@ -16,9 +16,8 @@ public static class OptionCommands
     {
 
         // o u
-        var uValArg = new Argument<string>()
+        var uValArg = new Argument<string>("flag")
         {
-            Name = "flag",
             Description = "Unknown instruction flag",
             Arity = ArgumentArity.ExactlyOne
         }
@@ -28,19 +27,19 @@ public static class OptionCommands
         {
             uValArg
         };
-        unknownInsCommand.SetHandler((string uVal) =>
+        unknownInsCommand.SetAction(result =>
         {
+            var uVal = result.GetValue(uValArg)!;
             var value = uVal;
             monitor.Options.StopAfterUnknownInstruction = value == "1";
             monitor.ApplyOptionsOnBreakPointExecEvaluator();
             monitor.ShowOptions();
-        }, uValArg);
+        });
 
 
         // o b
-        var bValArg = new Argument<string>()
+        var bValArg = new Argument<string>("flag")
         {
-            Name = "flag",
             Description = "BRK instruction flag",
             Arity = ArgumentArity.ExactlyOne
         }
@@ -50,13 +49,14 @@ public static class OptionCommands
         {
             bValArg
         };
-        bpCommand.SetHandler((string bVal) =>
+        bpCommand.SetAction(result =>
         {
+            var bVal = result.GetValue(bValArg)!;
             var value = bVal;
             monitor.Options.StopAfterBRKInstruction = value == "1";
             monitor.ApplyOptionsOnBreakPointExecEvaluator();
             monitor.ShowOptions();
-        }, bValArg);
+        });
 
 
         // o
@@ -65,9 +65,9 @@ public static class OptionCommands
             unknownInsCommand,
             bpCommand
         };
-        command.AddAlias("options");
+        command.Aliases.Add("options");
         // Default command for "o" if no subcommand is specified.
-        command.SetHandler(() =>
+        command.SetAction(_ =>
         {
             monitor.ShowOptions();
         });

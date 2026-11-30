@@ -10,7 +10,7 @@ public static class BreakpointCommands
 {
     public static Command ConfigureBreakpoints(this Command rootCommand, MonitorBase monitor, MonitorVariables monitorVariables)
     {
-        rootCommand.AddCommand(BuildBreakpointCommand(monitor, monitorVariables));
+        rootCommand.Add(BuildBreakpointCommand(monitor, monitorVariables));
         return rootCommand;
     }
 
@@ -21,15 +21,14 @@ public static class BreakpointCommands
         var listSubCommand = new Command("l", "Lists all breakpoints.")
         {
         };
-        listSubCommand.SetHandler(() =>
+        listSubCommand.SetAction(_ =>
         {
             return ListBreakpoints(monitor);
         });
 
         // b a
-        var addressArg = new Argument<string>()
+        var addressArg = new Argument<string>("address")
         {
-            Name = "address",
             Description = "Memory address 16 bits (hex).",
             Arity = ArgumentArity.ExactlyOne
         }
@@ -39,16 +38,16 @@ public static class BreakpointCommands
         {
             addressArg
         };
-        addSubCommand.SetHandler((string memAddress) =>
+        addSubCommand.SetAction(result =>
         {
+            var memAddress = result.GetValue(addressArg)!;
             var address = ushort.Parse(memAddress, NumberStyles.AllowHexSpecifier, null);
             monitor.Evaluator.InstructionBreakpoints.Add(address);
-        }, addressArg);
+        });
 
         // b d
-        var addressDelArg = new Argument<string>()
+        var addressDelArg = new Argument<string>("address")
         {
-            Name = "address",
             Description = "Memory address 16 bits (hex).",
             Arity = ArgumentArity.ExactlyOne
         }
@@ -58,17 +57,18 @@ public static class BreakpointCommands
         {
             addressDelArg
         };
-        delSubCommand.SetHandler((string memAddress) =>
+        delSubCommand.SetAction(result =>
         {
+            var memAddress = result.GetValue(addressDelArg)!;
             var address = ushort.Parse(memAddress, NumberStyles.AllowHexSpecifier, null);
             monitor.Evaluator.InstructionBreakpoints.Remove(address);
-        }, addressDelArg);
+        });
 
         // b da
         var delAllSubCommand = new Command("da", "Delete all breakpoints.")
         {
         };
-        delAllSubCommand.SetHandler(() =>
+        delAllSubCommand.SetAction(_ =>
         {
             monitor.Evaluator.InstructionBreakpoints.Clear();
         });
@@ -81,9 +81,9 @@ public static class BreakpointCommands
             delSubCommand,
             delAllSubCommand
         };
-        command.AddAlias("bp");
+        command.Aliases.Add("bp");
         // Default command for just "b" without any subcommand
-        command.SetHandler(() =>
+        command.SetAction(_ =>
         {
             return ListBreakpoints(monitor);
         });
@@ -91,7 +91,7 @@ public static class BreakpointCommands
         return command;
     }
 
-    private static Task<int> ListBreakpoints(MonitorBase monitor)
+    private static int ListBreakpoints(MonitorBase monitor)
     {
         if (monitor.Evaluator.InstructionBreakpoints.Count == 0)
             monitor.WriteOutput($"No breakpoints.");
@@ -102,6 +102,6 @@ public static class BreakpointCommands
         {
             monitor.WriteOutput($"{addr.ToHex()} : Enabled");
         }
-        return Task.FromResult((int)CommandResult.Ok);
+        return (int)CommandResult.Ok;
     }
 }

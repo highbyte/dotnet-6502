@@ -435,7 +435,7 @@ function findExecutableInRepoBuildOutput(executablePath: string, baseName: strin
 
     for (const repoRoot of repoRootCandidates) {
         for (const buildConfig of ['Debug', 'Release']) {
-            const candidatePath = path.join(repoRoot, projectDir, 'bin', buildConfig, 'net10.0', executablePath);
+            const candidatePath = path.join(repoRoot, projectDir, 'bin', buildConfig, 'net11.0', executablePath);
             if (fs.existsSync(candidatePath)) {
                 outputChannel.appendLine(`[resolveExecutable] Found: ${candidatePath}`);
                 return candidatePath;

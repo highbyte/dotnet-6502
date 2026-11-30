@@ -10,23 +10,21 @@ public static class DisassemblyCommands
 {
     public static Command ConfigureDisassembly(this Command rootCommand, MonitorBase monitor, MonitorVariables monitorVariables)
     {
-        rootCommand.AddCommand(BuildDisassemblyCommand(monitor, monitorVariables));
+        rootCommand.Add(BuildDisassemblyCommand(monitor, monitorVariables));
         return rootCommand;
     }
 
     private static Command BuildDisassemblyCommand(MonitorBase monitor, MonitorVariables monitorVariables)
     {
-        var startArg = new Argument<string>()
+        var startArg = new Argument<string>("start")
         {
-            Name = "start",
             Description = "Start address (hex). If not specified, the current PC address is used.",
             Arity = ArgumentArity.ZeroOrOne
         }
         .MustBe16BitHex();
 
-        var endArg = new Argument<string>()
+        var endArg = new Argument<string>("end")
         {
-            Name = "end",
             Description = "End address (hex). If not specified, a default number of addresses will be shown from start.",
             Arity = ArgumentArity.ZeroOrOne
         }
@@ -39,8 +37,10 @@ public static class DisassemblyCommands
             endArg
         };
 
-        command.SetHandler((string start, string end) =>
+        command.SetAction(result =>
         {
+            var start = result.GetValue(startArg)!;
+            var end = result.GetValue(endArg)!;
             ushort startAddress;
             if (string.IsNullOrEmpty(start))
             {
@@ -88,7 +88,7 @@ public static class DisassemblyCommands
             }
 
             monitorVariables.LatestDisassemblyAddress = currentAddress;
-        }, startArg, endArg);
+        });
         return command;
     }
 }

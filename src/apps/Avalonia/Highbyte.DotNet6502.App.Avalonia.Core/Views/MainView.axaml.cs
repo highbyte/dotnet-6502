@@ -1,3 +1,4 @@
+using System.Windows.Input;
 using System;
 using System.IO;
 using System.Linq;
@@ -19,7 +20,7 @@ using Highbyte.DotNet6502.Systems;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using ReactiveUI;
+using ReactiveUI.Reactive;
 using AvaloniaAnimation = Avalonia.Animation;
 
 namespace Highbyte.DotNet6502.App.Avalonia.Core.Views;
@@ -405,8 +406,7 @@ public partial class MainView : UserControl
             var selectedSystem = e.AddedItems[0]?.ToString();
             if (!string.IsNullOrEmpty(selectedSystem))
             {
-                // Fire and forget - let the ReactiveCommand handle scheduling and execution. This works in WebAssembly because we're not subscribing to the observable
-                _ = viewModel.SelectSystemCommand.Execute(selectedSystem);
+                ((ICommand)viewModel.SelectSystemCommand).Execute(selectedSystem);
             }
         }
     }
@@ -418,9 +418,7 @@ public partial class MainView : UserControl
             var selectedVariant = e.AddedItems[0]?.ToString();
             if (!string.IsNullOrEmpty(selectedVariant))
             {
-                // Fire and forget - let the ReactiveCommand handle scheduling and execution
-                // This works in WebAssembly because we're not subscribing to the observable
-                _ = viewModel.SelectSystemVariantCommand.Execute(selectedVariant);
+                ((ICommand)viewModel.SelectSystemVariantCommand).Execute(selectedVariant);
             }
         }
     }

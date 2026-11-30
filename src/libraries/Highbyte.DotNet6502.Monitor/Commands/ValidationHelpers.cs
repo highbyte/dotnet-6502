@@ -10,7 +10,7 @@ public static class ValidationHelpers
 {
     public static Argument<string> MustBe16BitHex(this Argument<string> argument)
     {
-        argument.AddValidator(
+        argument.Validators.Add(
             a =>
             {
                 var validationError =
@@ -20,7 +20,7 @@ public static class ValidationHelpers
                     .Select(_ => $"Argument '{argument.Name}' is not a 16-bit hex value.")
                     .FirstOrDefault();
                 if (validationError != null)
-                    a.ErrorMessage = validationError;
+                    a.AddError(validationError);
             }
         );
 
@@ -29,7 +29,7 @@ public static class ValidationHelpers
 
     public static Argument<string> MustBe8BitHex(this Argument<string> argument)
     {
-        argument.AddValidator(
+        argument.Validators.Add(
             a =>
             {
                 var validationError =
@@ -39,7 +39,7 @@ public static class ValidationHelpers
                     .Select(_ => $"Argument '{argument.Name}' has one or more values that are not a 8-bit hex value.")
                     .FirstOrDefault();
                 if (validationError != null)
-                    a.ErrorMessage = validationError;
+                    a.AddError(validationError);
             }
         );
 
@@ -48,7 +48,7 @@ public static class ValidationHelpers
 
     public static Argument<string[]> MustBe8BitHex(this Argument<string[]> argument)
     {
-        argument.AddValidator(
+        argument.Validators.Add(
             a =>
             {
                 var validationError =
@@ -58,7 +58,7 @@ public static class ValidationHelpers
                     .Select(_ => $"Argument '{argument.Name}' has one or more values that are not a 8-bit hex value.")
                     .FirstOrDefault();
                 if (validationError != null)
-                    a.ErrorMessage = validationError;
+                    a.AddError(validationError);
             }
         );
 
@@ -68,17 +68,18 @@ public static class ValidationHelpers
 
     public static Argument<string> GreaterThan16bit(this Argument<string> argument, Argument<string> otherArgument, bool ignoreUndefined = true)
     {
-        argument.AddValidator(
+        argument.Validators.Add(
             a =>
             {
-                var valueRaw = a.Tokens[0].Value;
+                var valueRaw = a.Tokens.FirstOrDefault()?.Value;
                 if (ignoreUndefined && string.IsNullOrEmpty(valueRaw))
                     return;
 
-                var value = ushort.Parse(valueRaw, NumberStyles.AllowHexSpecifier, null);
-                var otherValue = ushort.Parse(a.GetValueForArgument(otherArgument), NumberStyles.AllowHexSpecifier, null);
+                if (!ushort.TryParse(valueRaw, NumberStyles.AllowHexSpecifier, null, out var value) ||
+                    !ushort.TryParse(a.GetValue(otherArgument), NumberStyles.AllowHexSpecifier, null, out var otherValue))
+                    return; // The hexadecimal argument validators report invalid values.
                 if (value <= otherValue)
-                    a.ErrorMessage = $"The 16 bit value {argument.Name} ({value}) must higher than {otherArgument.Name} ({otherValue})";
+                    a.AddError($"The 16 bit value {argument.Name} ({value}) must higher than {otherArgument.Name} ({otherValue})");
             }
         );
         return argument;
@@ -86,7 +87,7 @@ public static class ValidationHelpers
 
     public static Argument<string> MustBeIntegerFlag(this Argument<string> argument)
     {
-        argument.AddValidator(
+        argument.Validators.Add(
             a =>
             {
                 // This validator only runs if there is a value
@@ -96,7 +97,7 @@ public static class ValidationHelpers
                 bool validByte = byte.TryParse(a.Tokens[0].Value, NumberStyles.AllowHexSpecifier, null, out byte byteValue);
                 if (!validByte || byteValue > 1)
                 {
-                    a.ErrorMessage = $"The value for {argument.Name} must be 0 or 1";
+                    a.AddError($"The value for {argument.Name} must be 0 or 1");
                 }
             }
         );

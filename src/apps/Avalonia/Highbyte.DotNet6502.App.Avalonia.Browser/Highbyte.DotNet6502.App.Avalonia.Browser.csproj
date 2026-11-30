@@ -1,6 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
   <PropertyGroup>
-    <TargetFramework>net10.0-browser</TargetFramework>
+    <TargetFramework>net11.0-browser</TargetFramework>
     <OutputType>Exe</OutputType>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <Nullable>enable</Nullable>
@@ -52,7 +52,7 @@
     TypeLoadException at AOT load time.
   -->
   <ItemGroup>
-    <TrimmerRootAssembly Include="ReactiveUI" />
+    <TrimmerRootAssembly Include="ReactiveUI.Reactive" />
     <!--
       Preserve MoonSharp and our scripting wrapper in AOT/browser publishes.
       Published WASM builds have shown missing Lua standard library functions

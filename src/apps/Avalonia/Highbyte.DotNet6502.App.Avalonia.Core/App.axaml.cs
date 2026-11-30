@@ -24,8 +24,8 @@ using System.Collections.Generic;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using ReactiveUI;
-using ReactiveUI.Builder;
+using ReactiveUI.Reactive;
+using ReactiveUI.Reactive.Builder;
 
 namespace Highbyte.DotNet6502.App.Avalonia.Core;
 
@@ -228,7 +228,7 @@ public partial class App : Application
     {
         WriteBootstrapLog("AppOnFrameworkInitializationCompleted called");
 
-        // Initialize ReactiveUI 23.x (required — without this, the first use of
+        // Initialize ReactiveUI (required — without this, the first use of
         // ReactiveObject/WhenAnyValue throws TypeInitializationException with
         // "ReactiveUI has not been initialized"). Formerly done by Avalonia.ReactiveUI's
         // UseReactiveUI(), which was deprecated in v12; we replace it with the stock

@@ -11,17 +11,16 @@ public static class FileCommands
 
     public static Command ConfigureFiles(this Command rootCommand, MonitorBase monitor, MonitorVariables monitorVariables)
     {
-        rootCommand.AddCommand(BuildLoadCommand(monitor));
-        rootCommand.AddCommand(BuildLoadManualCommand(monitor));
-        rootCommand.AddCommand(BuildSaveCommand(monitor));
+        rootCommand.Add(BuildLoadCommand(monitor));
+        rootCommand.Add(BuildLoadManualCommand(monitor));
+        rootCommand.Add(BuildSaveCommand(monitor));
         return rootCommand;
     }
 
     private static Command BuildLoadCommand(MonitorBase monitor)
     {
-        var addressArg = new Argument<string>()
+        var addressArg = new Argument<string>("address")
         {
-            Name = "address",
             Description = "Memory address (hex) to load the file into. If not specified, it's assumed the first two bytes of the file contains the load address.",
             Arity = ArgumentArity.ZeroOrOne
         }
@@ -31,10 +30,11 @@ public static class FileCommands
         {
             addressArg,
         };
-        command.AddAlias("load");
+        command.Aliases.Add("load");
 
-        Func<string, Task<int>> handler = (string address) =>
+        command.SetAction(result =>
         {
+            var address = result.GetValue(addressArg)!;
             ushort? forceLoadAtAddress;
 
             if (string.IsNullOrEmpty(address))
@@ -46,32 +46,28 @@ public static class FileCommands
             if (!loaded)
             {
                 // If file could not be loaded at this time, probably because a Web/WASM file picker dialog is asynchronus
-                return Task.FromResult((int)CommandResult.Ok);
+                return (int)CommandResult.Ok;
             }
 
             monitor.WriteOutput($"File loaded at {loadedAtAddress.ToHex()}, length {fileLength.ToHex()}");
             // Set PC to start of loaded file.
             monitor.Cpu.PC = loadedAtAddress;
-            return Task.FromResult((int)CommandResult.Ok);
+            return (int)CommandResult.Ok;
 
-        };
-
-        command.SetHandler(handler, addressArg);
+        });
         return command;
     }
 
     private static Command BuildLoadManualCommand(MonitorBase monitor)
     {
-        var fileNameArg = new Argument<string>()
+        var fileNameArg = new Argument<string>("filename")
         {
-            Name = "filename",
             Description = "Name of the binary file.",
             Arity = ArgumentArity.ExactlyOne
         };
 
-        var addressArg = new Argument<string>()
+        var addressArg = new Argument<string>("address")
         {
-            Name = "address",
             Description = "Memory address (hex) to load the file into. If not specified, it's assumed the first two bytes of the file contains the load address.",
             Arity = ArgumentArity.ZeroOrOne
         }
@@ -83,8 +79,10 @@ public static class FileCommands
             addressArg
         };
 
-        Func<string, string, Task<int>> handler = (string fileName, string address) =>
+        command.SetAction(result =>
         {
+            var fileName = result.GetValue(fileNameArg)!;
+            var address = result.GetValue(addressArg)!;
             ushort? forceLoadAtAddress;
 
             if (string.IsNullOrEmpty(address))
@@ -96,52 +94,46 @@ public static class FileCommands
             if (!loaded)
             {
                 // If file could not be loaded, probably because it's not supported/implemented by the derived class.
-                return Task.FromResult((int)CommandResult.Ok);
+                return (int)CommandResult.Ok;
             }
 
             monitor.WriteOutput($"File loaded at {loadedAtAddress.ToHex()}, length {fileLength.ToHex()}");
             // Set PC to start of loaded file.
             monitor.Cpu.PC = loadedAtAddress;
-            return Task.FromResult((int)CommandResult.Ok);
+            return (int)CommandResult.Ok;
 
-        };
-
-        command.SetHandler(handler, fileNameArg, addressArg);
+        });
         return command;
     }
 
     private static Command BuildSaveCommand(MonitorBase monitor)
     {
-        var fileNameArg = new Argument<string>()
+        var fileNameArg = new Argument<string>("filename")
         {
-            Name = "filename",
             Description = "Name of the binary file.",
             Arity = ArgumentArity.ExactlyOne
         };
 
-        var startAddressArg = new Argument<string>()
+        var startAddressArg = new Argument<string>("startAddress")
         {
-            Name = "startAddress",
             Description = "Start address (hex) of the memory area to save.",
             Arity = ArgumentArity.ExactlyOne
         }
         .MustBe16BitHex();
 
-        var endAddressArg = new Argument<string>()
+        var endAddressArg = new Argument<string>("endAddress")
         {
-            Name = "endAddress",
             Description = "End address (hex) of the memory area to save.",
             Arity = ArgumentArity.ExactlyOne
         }
         .MustBe16BitHex();
 
-        var addFileHeaderArg = new Argument<string>()
+        var addFileHeaderArg = new Argument<string>("addFileHeader")
         {
-            Name = "addFileHeader",
             Description = "Optional. Set to n to NOT add a 2 byte file header with start address (usefull for data, not code)",
             Arity = ArgumentArity.ZeroOrOne,
         };
-        addFileHeaderArg.AddValidator(
+        addFileHeaderArg.Validators.Add(
             a =>
             {
                 var validationError =
@@ -151,7 +143,7 @@ public static class FileCommands
                     .Select(_ => $"Argument '{addFileHeaderArg.Name}' must be either y, yes, n or no.")
                     .FirstOrDefault();
                 if (validationError != null)
-                    a.ErrorMessage = validationError;
+                    a.AddError(validationError);
             }
         );
 
@@ -163,10 +155,14 @@ public static class FileCommands
             endAddressArg,
             addFileHeaderArg
         };
-        command.AddAlias("save");
+        command.Aliases.Add("save");
 
-        Func<string, string, string, string, Task<int>> handler = (string fileName, string startAddress, string endAddress, string addFileHeader) =>
+        command.SetAction(result =>
         {
+            var fileName = result.GetValue(fileNameArg)!;
+            var startAddress = result.GetValue(startAddressArg)!;
+            var endAddress = result.GetValue(endAddressArg)!;
+            var addFileHeader = result.GetValue(addFileHeaderArg)!;
             ushort startAddressValue = ushort.Parse(startAddress, NumberStyles.AllowHexSpecifier, null);
             ushort endAddressValue = ushort.Parse(endAddress, NumberStyles.AllowHexSpecifier, null);
 
@@ -175,11 +171,9 @@ public static class FileCommands
 
             monitor.SaveBinary(fileName, startAddressValue, endAddressValue, addFileHeaderWithLoadAddress);
 
-            return Task.FromResult((int)CommandResult.Ok);
+            return (int)CommandResult.Ok;
 
-        };
-
-        command.SetHandler(handler, fileNameArg, startAddressArg, endAddressArg, addFileHeaderArg);
+        });
         return command;
     }
 }

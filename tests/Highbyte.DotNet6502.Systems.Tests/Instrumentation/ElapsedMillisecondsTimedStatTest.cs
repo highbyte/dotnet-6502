@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Highbyte.DotNet6502.Systems.Instrumentation.Stats;
 
 namespace Highbyte.DotNet6502.Systems.Tests.Instrumentation;
@@ -10,20 +11,15 @@ public class ElapsedMillisecondsTimedStatTest
         // Arrange
         var stat = new ElapsedMillisecondsTimedStat(samples: 1);
 
-        var sleepMs = 2;
+        var outer = Stopwatch.StartNew();
         stat.Start();
-        Thread.Sleep(sleepMs);
+        var inner = Stopwatch.StartNew();
+        Thread.Sleep(2);
+        inner.Stop();
         stat.Stop();
+        outer.Stop();
 
-        // Act
-        var elapsedMs = stat.GetStatMilliseconds();
-
-        // Assert
-        Assert.True(elapsedMs >= sleepMs);
-#if !DEBUG
-        // In debug mode, the elapsed time may not accurate enough to make this test pass (if breakpoint is hit during sleep)
-        Assert.True(elapsedMs < sleepMs + 10);
-#endif
+        Assert.InRange(stat.GetStatMilliseconds()!.Value, inner.Elapsed.TotalMilliseconds, outer.Elapsed.TotalMilliseconds);
     }
 
     [Fact]
@@ -32,27 +28,22 @@ public class ElapsedMillisecondsTimedStatTest
         // Arrange
         var stat = new ElapsedMillisecondsTimedStat(samples: 1);
 
-        var sleepMs = 2;
-        stat.Start(cont: true);
-        Thread.Sleep(sleepMs);
-        stat.Stop(cont: true);
-
-        var sleepNextMs = 3;
-        stat.Start(cont: true);
-        Thread.Sleep(sleepNextMs);
-        stat.Stop(cont: true);
+        // Bracket both measured intervals. Scheduler delays can extend any Sleep.
+        var outer = new Stopwatch();
+        var inner = new Stopwatch();
+        foreach (var delay in new[] { 2, 3 })
+        {
+            outer.Start();
+            stat.Start(cont: true);
+            inner.Start();
+            Thread.Sleep(delay);
+            inner.Stop();
+            stat.Stop(cont: true);
+            outer.Stop();
+        }
         stat.Stop();
 
-        // Act
-        var elapsedMs = stat.GetStatMilliseconds();
-
-        // Assert
-        Assert.True(elapsedMs >= sleepMs + sleepNextMs);
-
-#if !DEBUG
-        // In debug mode, the elapsed time may not accurate enough to make this test pass (if breakpoint is hit during sleep) 
-        Assert.True(elapsedMs < (sleepMs + sleepNextMs) + 10);
-#endif
+        Assert.InRange(stat.GetStatMilliseconds()!.Value, inner.Elapsed.TotalMilliseconds, outer.Elapsed.TotalMilliseconds);
     }
 
     [Fact]

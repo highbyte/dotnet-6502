@@ -498,6 +498,7 @@ public class C64LegacyRenderTarget : ICustomRenderTarget<PayloadC64>, IDisposabl
         canvas.DrawImage(charImage,
             source: _drawImageSource,
             dest: _drawImageDest,
+            SKSamplingOptions.Default,
             paint
             );
     }
@@ -551,11 +552,11 @@ public class C64LegacyRenderTarget : ICustomRenderTarget<PayloadC64>, IDisposabl
             var imageDest = new SKRect(spriteCanvasX, spriteCanvasY, spriteCanvasX + spriteWidth, spriteCanvasY + spriteHeight);
 
             if (sprite.Multicolor)
-                canvas.DrawImage(spriteImage, imageDest);
+                canvas.DrawImage(spriteImage, imageDest, SKSamplingOptions.Default);
             else
             {
                 var paint = _c64SkiaPaint.GetDrawSpritePaint(sprite.Color);
-                canvas.DrawImage(spriteImage, imageDest, paint);
+                canvas.DrawImage(spriteImage, imageDest, SKSamplingOptions.Default, paint);
             }
         }
 

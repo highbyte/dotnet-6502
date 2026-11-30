@@ -43,7 +43,8 @@
             "preLaunchTask": "build avalonia browser app",
             "cwd": "${workspaceFolder}/src/apps/Avalonia/Highbyte.DotNet6502.App.Avalonia.Browser",
             "url": "http://localhost:5000",
-            //"browser": "chrome"
+            // Explicit browser avoids a macOS auto-detection error in C# extension 2.160.4.
+            "browser": "chrome"
         },
         {
             "name": "SadConsole - Launch",
@@ -75,7 +76,7 @@
             "type": "coreclr",
             "request": "launch",
             "preLaunchTask": "build terminal app",
-            "program": "${workspaceFolder}/src/apps/Terminal/Highbyte.DotNet6502.App.Terminal/bin/Debug/net10.0/Highbyte.DotNet6502.App.Terminal.dll",
+            "program": "${workspaceFolder}/src/apps/Terminal/Highbyte.DotNet6502.App.Terminal/bin/Debug/net11.0/Highbyte.DotNet6502.App.Terminal.dll",
             "cwd": "${workspaceFolder}/src/apps/Terminal/Highbyte.DotNet6502.App.Terminal",
             "console": "integratedTerminal",
             "stopAtEntry": false
@@ -86,7 +87,7 @@
             "type": "coreclr",
             "request": "launch",
             "preLaunchTask": "build terminal app",
-            "program": "${workspaceFolder}/src/apps/Terminal/Highbyte.DotNet6502.App.Terminal/bin/Debug/net10.0/Highbyte.DotNet6502.App.Terminal.dll",
+            "program": "${workspaceFolder}/src/apps/Terminal/Highbyte.DotNet6502.App.Terminal/bin/Debug/net11.0/Highbyte.DotNet6502.App.Terminal.dll",
             "args": ["--selftest", "--frames", "250"],
             "cwd": "${workspaceFolder}/src/apps/Terminal/Highbyte.DotNet6502.App.Terminal",
             "console": "integratedTerminal",

@@ -11,17 +11,16 @@ public static class ExecutionCommands
 {
     public static Command ConfigureExecution(this Command rootCommand, MonitorBase monitor, MonitorVariables monitorVariables)
     {
-        rootCommand.AddCommand(BuildGoCommand(monitor));
-        rootCommand.AddCommand(BuildGoUntilCommand(monitor));
-        rootCommand.AddCommand(BuildSingleStepCommand(monitor));
+        rootCommand.Add(BuildGoCommand(monitor));
+        rootCommand.Add(BuildGoUntilCommand(monitor));
+        rootCommand.Add(BuildSingleStepCommand(monitor));
         return rootCommand;
     }
 
     private static Command BuildGoUntilCommand(MonitorBase monitor)
     {
-        var conditionArg = new Argument<string[]>()
+        var conditionArg = new Argument<string[]>("condition")
         {
-            Name = "condition",
             Description = "Condition in breakpoint-condition syntax, e.g. A == $FF && X == 0, or RASTER == 100 on a C64.",
             Arity = ArgumentArity.OneOrMore
         };
@@ -29,25 +28,25 @@ public static class ExecutionCommands
         {
             conditionArg,
         };
-        command.SetHandler((string[] conditionWords) =>
+        command.SetAction(result =>
         {
+            var conditionWords = result.GetValue(conditionArg)!;
             var condition = string.Join(' ', conditionWords);
             if (!BreakpointConditionEvaluator.TryParse(condition, monitor.Cpu, monitor.Mem, monitor.Evaluator.DebugValues, out var error))
             {
                 monitor.WriteOutput($"Invalid condition: {error}", MessageSeverity.Error);
-                return Task.FromResult((int)CommandResult.Error);
+                return (int)CommandResult.Error;
             }
             monitor.Evaluator.RunUntilCondition = condition;
-            return Task.FromResult((int)CommandResult.Continue);
-        }, conditionArg);
+            return (int)CommandResult.Continue;
+        });
         return command;
     }
 
     private static Command BuildGoCommand(MonitorBase monitor)
     {
-        var addressArg = new Argument<string>()
+        var addressArg = new Argument<string>("address")
         {
-            Name = "address",
             Description = "Optional address (hex) to start executing code at.",
             Arity = ArgumentArity.ZeroOrOne
         }
@@ -58,27 +57,26 @@ public static class ExecutionCommands
             addressArg,
         };
 
-        Func<string, Task<int>> handler = (string address) =>
+        command.SetAction(result =>
         {
+            var address = result.GetValue(addressArg)!;
             if (string.IsNullOrEmpty(address))
-                return Task.FromResult((int)CommandResult.Continue);
+                return (int)CommandResult.Continue;
 
             monitor.Cpu.PC = ushort.Parse(address, NumberStyles.AllowHexSpecifier, null);
             //monitor.WriteOutput($"Starting executing code at {monitor.Cpu.PC.ToHex("", lowerCase: true)}");
 
-            return Task.FromResult((int)CommandResult.Continue);
+            return (int)CommandResult.Continue;
 
-        };
-
-        command.SetHandler(handler, addressArg);
+        });
         return command;
     }
 
     private static Command BuildSingleStepCommand(MonitorBase monitor)
     {
-        var insCountArg = new Argument<ulong>(() => 1)
+        var insCountArg = new Argument<ulong>("inscount")
         {
-            Name = "inscount",
+            DefaultValueFactory = _ => 1,
             Description = "Number of instructions to execute. Defaults to 1.",
             Arity = ArgumentArity.ZeroOrOne,
         };
@@ -88,8 +86,9 @@ public static class ExecutionCommands
             insCountArg
         };
 
-        Func<ulong, Task<int>> handler = (ulong inscount) =>
+        command.SetAction(result =>
         {
+            var inscount = result.GetValue(insCountArg)!;
             //monitor.WriteOutput($"Executing code at {monitor.Cpu.PC.ToHex("",lowerCase:true)} for {inscount.Value} instruction(s).");
             monitor.Cpu.Execute(monitor.Mem, LegacyExecEvaluator.InstructionCountExecEvaluator(inscount));
             // Last instruction
@@ -97,11 +96,9 @@ public static class ExecutionCommands
             // Next instruction
             monitor.WriteOutput($"{OutputGen.GetNextInstructionDisassembly(monitor.Cpu, monitor.Mem)}");
 
-            return Task.FromResult((int)CommandResult.Ok);
+            return (int)CommandResult.Ok;
 
-        };
-
-        command.SetHandler(handler, insCountArg);
+        });
         return command;
     }
 

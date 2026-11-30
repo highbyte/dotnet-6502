@@ -16,7 +16,8 @@ using Highbyte.DotNet6502.Systems;
 using Highbyte.DotNet6502.Systems.Vic20.Utils;
 using Highbyte.DotNet6502.Utils;
 using Microsoft.Extensions.Logging;
-using ReactiveUI;
+using ReactiveUI.Binding.Reactive;
+using ReactiveUI.Reactive;
 using Vic20System = Highbyte.DotNet6502.Systems.Vic20.Vic20;
 
 namespace Highbyte.DotNet6502.App.Avalonia.Shell.Vic20.ViewModels;

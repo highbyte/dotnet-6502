@@ -1,6 +1,5 @@
 using System.CommandLine;
-using System.CommandLine.Builder;
-using System.CommandLine.Parsing;
+using System.CommandLine.Help;
 using Highbyte.DotNet6502.Monitor.Commands;
 using Highbyte.DotNet6502.Monitor.SystemSpecific;
 
@@ -10,10 +9,9 @@ namespace Highbyte.DotNet6502.Monitor;
 /// </summary>
 public static class CommandLineApp
 {
-    public static Parser Build(MonitorBase monitor, MonitorVariables monitorVariables, MonitorConfig options, IConsole console)
+    public static Command Build(MonitorBase monitor, MonitorVariables monitorVariables, MonitorConfig options, InvocationConfiguration invocation)
     {
 
-        Parser? parser = null;
         var root = new Command(
             "DotNet6502Monitor",
             "DotNet 6502 machine code monitor for the DotNet 6502 emulator library." + Environment.NewLine +
@@ -39,27 +37,20 @@ public static class CommandLineApp
         }
 
         var quitCmd = new Command("q", "Quit monitor");
-        quitCmd.AddAlias("quit");
-        quitCmd.AddAlias("exit");
-        quitCmd.SetHandler(() => Task.FromResult((int)CommandResult.Quit));
-        root.AddCommand(quitCmd);
+        quitCmd.Aliases.Add("quit");
+        quitCmd.Aliases.Add("exit");
+        quitCmd.SetAction(_ => (int)CommandResult.Quit);
+        root.Add(quitCmd);
 
         var helpCmd = new Command("?", "Help");
-        helpCmd.SetHandler(() =>
+        helpCmd.SetAction(_ => root.Parse("--help").Invoke(invocation));
+        root.Add(helpCmd);
+
+        root.Add(new HelpOption
         {
-            parser?.Invoke($"{root.Name} -?", console);
+            Recursive = true,
+            Action = new HelpAction { MaxWidth = options.MaxLineLength ?? int.MaxValue }
         });
-        root.AddCommand(helpCmd);
-
-        int maxWidth = options.MaxLineLength ?? int.MaxValue;
-        var cmdLineBuilder = new CommandLineBuilder(root)
-            .UseHelpBuilder(_ =>
-            {
-                return new CustomHelpBuilderWithourRootCommand(LocalizationResources.Instance, root.Name, maxWidth: maxWidth);
-            })
-            .UseHelp();
-
-        parser = cmdLineBuilder.Build();
-        return parser;
+        return root;
     }
 }

@@ -3,7 +3,6 @@ using Highbyte.DotNet6502.Systems;
 using Highbyte.DotNet6502.Systems.Debugger;
 using Highbyte.DotNet6502.Utils;
 using System.CommandLine;
-using System.CommandLine.Parsing;
 
 namespace Highbyte.DotNet6502.Monitor;
 
@@ -23,8 +22,8 @@ public abstract class MonitorBase
 
     public ISystem System => _systemRunner.System;
 
-    private readonly Parser _commandLineApp;
-    private readonly MonitorConsole _console;
+    private readonly Command _commandLineApp;
+    private readonly InvocationConfiguration _invocation;
 
     public MonitorBase(SystemRunner systemRunner, MonitorConfig options)
     {
@@ -43,8 +42,9 @@ public abstract class MonitorBase
         ApplyOptionsOnBreakPointExecEvaluator();
 
         _variables = new MonitorVariables();
-        _console = MonitorConsole.BuildSingleton(this);
-        _commandLineApp = CommandLineApp.Build(this, _variables, options, _console);
+        var output = new MonitorConsole(this);
+        _invocation = new InvocationConfiguration { Output = output, Error = output };
+        _commandLineApp = CommandLineApp.Build(this, _variables, options, _invocation);
     }
 
     public CommandResult SendCommand(string command)
@@ -52,15 +52,14 @@ public abstract class MonitorBase
         if (string.IsNullOrEmpty(command))
             return CommandResult.Ok;
 
-        var cmdLine = $"{_commandLineApp.Configuration.RootCommand.Name} {command}".Split(' ');
-        var parseResult = _commandLineApp.Parse(cmdLine);
+        var parseResult = _commandLineApp.Parse(command);
         if (parseResult.Errors.Count > 0)
         {
             foreach (var error in parseResult.Errors)
                 WriteOutput(error.Message, MessageSeverity.Error);
             return CommandResult.Error;
         }
-        var invokeResult = _commandLineApp.Invoke(cmdLine, _console);
+        var invokeResult = parseResult.Invoke(_invocation);
         var result = (CommandResult)invokeResult;
         return result;
     }
@@ -136,13 +135,13 @@ public abstract class MonitorBase
     }
     public void ShowDescription()
     {
-        if (_commandLineApp.Configuration.RootCommand.Description != null)
-            WriteOutput(_commandLineApp.Configuration.RootCommand.Description);
+        if (_commandLineApp.Description != null)
+            WriteOutput(_commandLineApp.Description);
     }
 
     public void ShowHelp()
     {
-        _commandLineApp.Invoke("?", _console);
+        _commandLineApp.Parse("?").Invoke(_invocation);
     }
 
     public virtual void ShowOptions()

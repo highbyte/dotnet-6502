@@ -55,10 +55,10 @@
       // The extension resolves it in this order:
       //   1. "dotnet-6502" in system PATH (Homebrew/Scoop canonical name).
       //   2. "Highbyte.DotNet6502.App.Avalonia.Desktop[.exe]" in system PATH.
-      //   3. Repo-relative build output: src/apps/Avalonia/Highbyte.DotNet6502.App.Avalonia.Desktop/bin/{Debug|Release}/net10.0/Highbyte.DotNet6502.App.Avalonia.Desktop[.exe]
+      //   3. Repo-relative build output: src/apps/Avalonia/Highbyte.DotNet6502.App.Avalonia.Desktop/bin/{Debug|Release}/net11.0/Highbyte.DotNet6502.App.Avalonia.Desktop[.exe]
       // Override with a full path to bypass all of the above, e.g.:
-      //"emulatorExecutable": "${userHome}/source/repos/dotnet-6502/src/apps/Avalonia/Highbyte.DotNet6502.App.Avalonia.Desktop/bin/Debug/net10.0/Highbyte.DotNet6502.App.Avalonia.Desktop.exe",
-      //"emulatorExecutable": "${userHome}/source/repos/dotnet-6502/src/apps/Avalonia/Highbyte.DotNet6502.App.Avalonia.Desktop/bin/Debug/net10.0/Highbyte.DotNet6502.App.Avalonia.Desktop",
+      //"emulatorExecutable": "${userHome}/source/repos/dotnet-6502/src/apps/Avalonia/Highbyte.DotNet6502.App.Avalonia.Desktop/bin/Debug/net11.0/Highbyte.DotNet6502.App.Avalonia.Desktop.exe",
+      //"emulatorExecutable": "${userHome}/source/repos/dotnet-6502/src/apps/Avalonia/Highbyte.DotNet6502.App.Avalonia.Desktop/bin/Debug/net11.0/Highbyte.DotNet6502.App.Avalonia.Desktop",
     },
     {
       "type": "dotnet6502",
@@ -119,9 +119,9 @@
       // The extension resolves it in this order:
       //   1. "dotnet-6502" in system PATH (Homebrew/Scoop canonical name).
       //   2. "Highbyte.DotNet6502.App.Avalonia.Desktop[.exe]" in system PATH.
-      //   3. Repo-relative build output: src/apps/Avalonia/Highbyte.DotNet6502.App.Avalonia.Desktop/bin/{Debug|Release}/net10.0/Highbyte.DotNet6502.App.Avalonia.Desktop[.exe]
+      //   3. Repo-relative build output: src/apps/Avalonia/Highbyte.DotNet6502.App.Avalonia.Desktop/bin/{Debug|Release}/net11.0/Highbyte.DotNet6502.App.Avalonia.Desktop[.exe]
       // Override with a full path to bypass all of the above, e.g.:
-      //"emulatorExecutable": "${userHome}/source/repos/dotnet-6502/src/apps/Avalonia/Highbyte.DotNet6502.App.Avalonia.Desktop/bin/Debug/net10.0/Highbyte.DotNet6502.App.Avalonia.Desktop.exe",
+      //"emulatorExecutable": "${userHome}/source/repos/dotnet-6502/src/apps/Avalonia/Highbyte.DotNet6502.App.Avalonia.Desktop/bin/Debug/net11.0/Highbyte.DotNet6502.App.Avalonia.Desktop.exe",
       "system": "C64",
       "waitForSystemReady": true,
       "loadProgram": true,

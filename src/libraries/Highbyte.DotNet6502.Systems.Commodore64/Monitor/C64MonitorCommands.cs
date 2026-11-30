@@ -12,23 +12,22 @@ public class C64MonitorCommands : ISystemMonitorCommands
 {
     public void Configure(Command rootCommand, MonitorBase monitor)
     {
-        rootCommand.AddCommand(BuildLoadBasicCommand(monitor));
-        rootCommand.AddCommand(BuildLoadBasicManualCommand(monitor));
-        rootCommand.AddCommand(BuildSaveBasicCommand(monitor));
-        rootCommand.AddCommand(BuildGoRasterCommand(monitor));
+        rootCommand.Add(BuildLoadBasicCommand(monitor));
+        rootCommand.Add(BuildLoadBasicManualCommand(monitor));
+        rootCommand.Add(BuildSaveBasicCommand(monitor));
+        rootCommand.Add(BuildGoRasterCommand(monitor));
     }
 
     private static Command BuildGoRasterCommand(MonitorBase monitor)
     {
-        var lineArg = new Argument<int>()
+        var lineArg = new Argument<int>("line")
         {
-            Name = "line",
             Description = "Raster line (decimal).",
             Arity = ArgumentArity.ExactlyOne
         };
-        var cycleArg = new Argument<int>(() => 1)
+        var cycleArg = new Argument<int>("cycle")
         {
-            Name = "cycle",
+            DefaultValueFactory = _ => 1,
             Description = "Cycle within the line in the chip's numbering, 1 to 63 (PAL) or 65 (NTSC). Defaults to 1.",
             Arity = ArgumentArity.ZeroOrOne
         };
@@ -37,8 +36,10 @@ public class C64MonitorCommands : ISystemMonitorCommands
             lineArg,
             cycleArg
         };
-        command.SetHandler((int line, int cycle) =>
+        command.SetAction(result =>
         {
+            var line = result.GetValue(lineArg)!;
+            var cycle = result.GetValue(cycleArg)!;
             var c64 = (C64)monitor.System;
             string condition;
             try
@@ -48,11 +49,11 @@ public class C64MonitorCommands : ISystemMonitorCommands
             catch (ArgumentException ex)
             {
                 monitor.WriteOutput(ex.Message.Split(" (Parameter")[0], MessageSeverity.Error);
-                return Task.FromResult((int)CommandResult.Error);
+                return (int)CommandResult.Error;
             }
             monitor.Evaluator.RunUntilCondition = condition;
-            return Task.FromResult((int)CommandResult.Continue);
-        }, lineArg, cycleArg);
+            return (int)CommandResult.Continue;
+        });
         return command;
     }
 
@@ -61,30 +62,27 @@ public class C64MonitorCommands : ISystemMonitorCommands
         var command = new Command("lb", "C64 - Load a CBM Basic 2.0 PRG file from file picker dialog.")
         {
         };
-        command.AddAlias("loadbasic");
+        command.Aliases.Add("loadbasic");
 
-        Func<Task<int>> handler = () =>
+        command.SetAction(_ =>
         {
             // Basic file should have a start address of 0801 stored as the two first bytes (little endian order, 01 08).
             var loaded = monitor.LoadBinary(out var loadedAtAddress, out var fileLength, null, AfterLoadBasic);
             if (!loaded)
             {
                 // If file could not be loaded at this time, probably because a Web/WASM file picker dialog is asynchronus
-                return Task.FromResult((int)CommandResult.Ok);
+                return (int)CommandResult.Ok;
             }
             AfterLoadBasic(monitor, loadedAtAddress, fileLength);
-            return Task.FromResult((int)CommandResult.Ok);
-        };
-
-        command.SetHandler(handler);
+            return (int)CommandResult.Ok;
+        });
         return command;
     }
 
     private static Command BuildLoadBasicManualCommand(MonitorBase monitor)
     {
-        var fileNameArg = new Argument<string>()
+        var fileNameArg = new Argument<string>("filename")
         {
-            Name = "filename",
             Description = "Name of the binary file.",
             Arity = ArgumentArity.ExactlyOne
         };
@@ -94,28 +92,26 @@ public class C64MonitorCommands : ISystemMonitorCommands
             fileNameArg
         };
 
-        Func<string, Task<int>> handler = (string fileName) =>
+        command.SetAction(result =>
         {
+            var fileName = result.GetValue(fileNameArg)!;
             // Basic file should have a start address of 0801 stored as the two first bytes (little endian order, 01 08).
             bool loaded = monitor.LoadBinary(fileName, out var loadedAtAddress, out var fileLength);
             if (!loaded)
             {
                 // If file could not be loaded, probably because it's not supported/implemented by the derived class.
-                return Task.FromResult((int)CommandResult.Ok);
+                return (int)CommandResult.Ok;
             }
             AfterLoadBasic(monitor, loadedAtAddress, fileLength);
-            return Task.FromResult((int)CommandResult.Ok);
-        };
-
-        command.SetHandler(handler, fileNameArg);
+            return (int)CommandResult.Ok;
+        });
         return command;
     }
 
     private static Command BuildSaveBasicCommand(MonitorBase monitor)
     {
-        var fileNameArg = new Argument<string>()
+        var fileNameArg = new Argument<string>("filename")
         {
-            Name = "filename",
             Description = "Name of the Basic file.",
             Arity = ArgumentArity.ExactlyOne
         };
@@ -124,17 +120,16 @@ public class C64MonitorCommands : ISystemMonitorCommands
         {
             fileNameArg,
         };
-        command.AddAlias("savebasic");
+        command.Aliases.Add("savebasic");
 
-        Func<string, Task<int>> handler = (string fileName) =>
+        command.SetAction(result =>
         {
+            var fileName = result.GetValue(fileNameArg)!;
             ushort startAddressValue = C64.BASIC_LOAD_ADDRESS;
             var endAddressValue = ((C64)monitor.System).GetBasicProgramEndAddress();
             monitor.SaveBinary(fileName, startAddressValue, endAddressValue, addFileHeaderWithLoadAddress: true);
-            return Task.FromResult((int)CommandResult.Ok);
-        };
-
-        command.SetHandler(handler, fileNameArg);
+            return (int)CommandResult.Ok;
+        });
         return command;
     }
 

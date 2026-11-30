@@ -131,16 +131,16 @@ public class SynthEnvelopeProvider : ISampleProvider
     }
 
 
-    public int Read(float[] buffer, int offset, int count)
+    public int Read(Span<float> buffer)
     {
         if (_adsr.State == EnvelopeState.Idle)
             return 0; // we've finished
 
-        var samples = _source.Read(buffer, offset, count);
+        var samples = _source.Read(buffer);
 
         for (var i = 0; i < samples; i++)
         {
-            buffer[offset++] *= _adsr.Process();
+            buffer[i] *= _adsr.Process();
         }
 
         return samples;
