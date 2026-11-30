@@ -19,7 +19,13 @@
         <StackPanel Classes="spacing-tight">
             
             <!-- C64 Keyboard Mapping Table -->
-            <TextBlock Text="Commodore 64 keyboard mapping" Classes=""/>
+            <WrapPanel>
+                <TextBlock Text="Commodore 64 keyboard mapping" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <Button Content="Full keyboard mapping (opens docs)"
+                        AutomationProperties.AutomationId="C64KeyboardDocsButton"
+                        Click="OpenKeyboardDoc_Click"
+                        Classes="small" />
+            </WrapPanel>
             
             <Border Classes="section-container">
                 <Grid Classes="spacing-none">
@@ -133,11 +139,6 @@
                     </Border>
                 </Grid>
             </Border>
-
-            <Button Content="Full keyboard mapping (opens docs)"
-                    Click="OpenKeyboardDoc_Click"
-                    Classes="small"
-                    HorizontalAlignment="Left" />
 
         </StackPanel>
     </ScrollViewer>

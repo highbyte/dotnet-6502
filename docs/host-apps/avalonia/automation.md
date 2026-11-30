@@ -268,7 +268,7 @@ copyrighted firmware. Its buttons are `OricRomDownloadConfirmButton` and
 - `EmulatorView` (root) with `EmulatorRenderSurface` on the render ContentPresenter
 - `EmulatorPlaceholderView` (root, pre-start logo)
 - `StatisticsView` (root)
-- `C64InfoView` (root, keyboard mapping reference)
+- `C64InfoView` (root, keyboard mapping reference) with `C64KeyboardDocsButton` beside the heading
 - `Apple2InfoView` (root, keyboard mapping reference)
 
 ## Keyboard shortcuts
