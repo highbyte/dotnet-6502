@@ -12,9 +12,7 @@
     <PackageVersion Include="Avalonia.Themes.Fluent" Version="12.2.0" />
     <PackageVersion Include="Avalonia.Fonts.Inter" Version="12.2.0" />
     <PackageVersion Include="Avalonia.Desktop" Version="12.2.0" />
-    <PackageVersion Include="Avalonia.iOS" Version="12.2.0" />
     <PackageVersion Include="Avalonia.Browser" Version="12.2.0" />
-    <PackageVersion Include="Avalonia.Android" Version="12.2.0" />
     <PackageVersion Include="Avalonia.Skia" Version="12.2.0" />
     <!-- ReactiveUI core: Avalonia.ReactiveUI was deprecated by the Avalonia team;
          we keep ReactiveUI itself (.NET Foundation, actively maintained) and provide
@@ -96,8 +94,6 @@
     <PackageVersion Include="TextCopy" Version="6.2.1" />
     <!-- Toolbelt -->
     <PackageVersion Include="Toolbelt.Blazor.Gamepad" Version="10.0.0" />
-    <!-- Xamarin -->
-    <PackageVersion Include="Xamarin.AndroidX.Core.SplashScreen" Version="1.2.0.3" />
     <!-- xUnit testing -->
     <PackageVersion Include="xunit" Version="2.9.3" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
