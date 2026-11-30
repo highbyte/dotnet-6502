@@ -181,7 +181,7 @@ public class CharGen
             foreach (var charCode in images.Keys.OrderBy(x => x))
             {
                 var image = images[charCode];
-                canvas.DrawImage(image, 0, 0);
+                canvas.DrawImage(image, 0, 0, SKSamplingOptions.Default);
                 canvas.Translate(8, 0);
 
                 col++;

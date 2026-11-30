@@ -24,7 +24,8 @@ using Highbyte.DotNet6502.Systems.Apple2.DiskImage;
 using Highbyte.DotNet6502.Systems.Apple2.DiskImage.Download;
 using Highbyte.DotNet6502.Utils;
 using Microsoft.Extensions.Logging;
-using ReactiveUI;
+using ReactiveUI.Binding.Reactive;
+using ReactiveUI.Reactive;
 using Apple2System = Highbyte.DotNet6502.Systems.Apple2.Apple2;
 
 namespace Highbyte.DotNet6502.App.Avalonia.Shell.Apple2.ViewModels;

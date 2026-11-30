@@ -255,7 +255,7 @@ public partial class WebAudioWavePlayer : IWavePlayer, IUsesProfile
             }
 
             // Read audio samples from NAudio source provider
-            var bytesRead = _sourceProvider.Read(buffer, 0, buffer.Length);
+            var bytesRead = _sourceProvider.Read(buffer);
 
             if (bytesRead > 0)
             {

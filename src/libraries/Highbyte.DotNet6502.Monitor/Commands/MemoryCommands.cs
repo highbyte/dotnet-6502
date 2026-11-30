@@ -10,24 +10,22 @@ public static class MemoryCommands
 {
     public static Command ConfigureMemory(this Command rootCommand, MonitorBase monitor, MonitorVariables monitorVariables)
     {
-        rootCommand.AddCommand(BuildMemoryDumpCommand(monitor, monitorVariables));
-        rootCommand.AddCommand(BuildMemoryFillCommand(monitor, monitorVariables));
+        rootCommand.Add(BuildMemoryDumpCommand(monitor, monitorVariables));
+        rootCommand.Add(BuildMemoryFillCommand(monitor, monitorVariables));
         return rootCommand;
     }
 
     private static Command BuildMemoryDumpCommand(MonitorBase monitor, MonitorVariables monitorVariables)
     {
-        var startArg = new Argument<string>()
+        var startArg = new Argument<string>("start")
         {
-            Name = "start",
             Description = "Start address (hex). If not specified, the 0000 address is used.",
             Arity = ArgumentArity.ZeroOrOne
         }
         .MustBe16BitHex();
 
-        var endArg = new Argument<string>()
+        var endArg = new Argument<string>("end")
         {
-            Name = "end",
             Description = "End address (hex). If not specified, a default number of memory locations will be shown from start.",
             Arity = ArgumentArity.ZeroOrOne
         }
@@ -40,8 +38,10 @@ public static class MemoryCommands
             endArg
         };
 
-        command.SetHandler((string start, string end) =>
+        command.SetAction(result =>
         {
+            var start = result.GetValue(startArg)!;
+            var end = result.GetValue(endArg)!;
             ushort startAddress;
             if (string.IsNullOrEmpty(start))
             {
@@ -76,23 +76,21 @@ public static class MemoryCommands
                 monitor.WriteOutput(line);
 
             monitorVariables.LatestMemoryDumpAddress = ++endAddress;
-        }, startArg, endArg);
+        });
         return command;
     }
 
     private static Command BuildMemoryFillCommand(MonitorBase monitor, MonitorVariables monitorVariables)
     {
-        var addressArg = new Argument<string>()
+        var addressArg = new Argument<string>("address")
         {
-            Name = "address",
             Description = "Memory address (hex).",
             Arity = ArgumentArity.ExactlyOne
         }
         .MustBe16BitHex();
 
-        var valuesArg = new Argument<string[]>()
+        var valuesArg = new Argument<string[]>("values")
         {
-            Name = "values",
             Description = "List of byte values (hex). Example: 20 ff ab 30",
             Arity = ArgumentArity.OneOrMore
         }
@@ -103,10 +101,12 @@ public static class MemoryCommands
             addressArg,
             valuesArg
         };
-        command.AddAlias("fill");
+        command.Aliases.Add("fill");
 
-        command.SetHandler((string memAddress, string[] memValues) =>
+        command.SetAction(result =>
         {
+            var memAddress = result.GetValue(addressArg)!;
+            var memValues = result.GetValue(valuesArg)!;
             var address = ushort.Parse(memAddress, NumberStyles.AllowHexSpecifier, null);
             List<byte> bytes = new();
             foreach (var val in memValues)
@@ -114,7 +114,7 @@ public static class MemoryCommands
             foreach (var val in bytes)
                 monitor.Mem[address++] = val;
 
-        }, addressArg, valuesArg);
+        });
         return command;
     }
 }

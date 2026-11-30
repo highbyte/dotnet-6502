@@ -7,7 +7,7 @@ using Highbyte.DotNet6502.App.Avalonia.Core;
 using Highbyte.DotNet6502.App.Avalonia.Core.ViewModels;
 using Highbyte.DotNet6502.Impl.Avalonia;
 using Highbyte.DotNet6502.Impl.Avalonia.Generic;
-using ReactiveUI;
+using ReactiveUI.Reactive;
 
 namespace Highbyte.DotNet6502.App.Avalonia.Shell.Generic.ViewModels;
 

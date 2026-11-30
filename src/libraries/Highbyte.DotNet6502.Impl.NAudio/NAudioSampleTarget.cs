@@ -96,23 +96,22 @@ public sealed class NAudioSampleTarget : IAudioSampleTarget, IAudioSampleTargetB
             _readCallbacksPerSecondStat = readCallbacksPerSecondStat;
         }
 
-        public int Read(float[] buffer, int offset, int count)
+        public int Read(Span<float> buffer)
         {
-            var dest = buffer.AsSpan(offset, count);
             _readCallbacksPerSecondStat.Update();
             _readSamplesStat.Start();
             int filled;
             try
             {
-                filled = _readSamples(dest);
+                filled = _readSamples(buffer);
             }
             finally
             {
                 _readSamplesStat.Stop();
             }
-            if (filled < count)
-                dest.Slice(filled).Clear(); // underrun → silence
-            return count;
+            if (filled < buffer.Length)
+                buffer.Slice(filled).Clear(); // underrun → silence
+            return buffer.Length;
         }
     }
 }

@@ -18,9 +18,9 @@ public class Apple2MonitorCommands : ISystemMonitorCommands
 {
     public void Configure(Command rootCommand, MonitorBase monitor)
     {
-        rootCommand.AddCommand(BuildLoadBasicCommand(monitor));
-        rootCommand.AddCommand(BuildLoadBasicManualCommand(monitor));
-        rootCommand.AddCommand(BuildSaveBasicCommand(monitor));
+        rootCommand.Add(BuildLoadBasicCommand(monitor));
+        rootCommand.Add(BuildLoadBasicManualCommand(monitor));
+        rootCommand.Add(BuildSaveBasicCommand(monitor));
     }
 
     private static Command BuildLoadBasicCommand(MonitorBase monitor)
@@ -28,9 +28,9 @@ public class Apple2MonitorCommands : ISystemMonitorCommands
         var command = new Command("lb", "Apple II - Load a tokenized Applesoft BASIC file (no header) from file picker dialog.")
         {
         };
-        command.AddAlias("loadbasic");
+        command.Aliases.Add("loadbasic");
 
-        Func<Task<int>> handler = () =>
+        command.SetAction(_ =>
         {
             // Tokenized Applesoft files carry no load-address header; they always load at $0801.
             var loaded = monitor.LoadBinary(out var loadedAtAddress, out var fileLength,
@@ -38,21 +38,18 @@ public class Apple2MonitorCommands : ISystemMonitorCommands
             if (!loaded)
             {
                 // If file could not be loaded at this time, probably because a Web/WASM file picker dialog is asynchronus
-                return Task.FromResult((int)CommandResult.Ok);
+                return (int)CommandResult.Ok;
             }
             AfterLoadBasic(monitor, loadedAtAddress, fileLength);
-            return Task.FromResult((int)CommandResult.Ok);
-        };
-
-        command.SetHandler(handler);
+            return (int)CommandResult.Ok;
+        });
         return command;
     }
 
     private static Command BuildLoadBasicManualCommand(MonitorBase monitor)
     {
-        var fileNameArg = new Argument<string>()
+        var fileNameArg = new Argument<string>("filename")
         {
-            Name = "filename",
             Description = "Name of the tokenized Applesoft BASIC file.",
             Arity = ArgumentArity.ExactlyOne
         };
@@ -62,28 +59,26 @@ public class Apple2MonitorCommands : ISystemMonitorCommands
             fileNameArg
         };
 
-        Func<string, Task<int>> handler = (string fileName) =>
+        command.SetAction(result =>
         {
+            var fileName = result.GetValue(fileNameArg)!;
             bool loaded = monitor.LoadBinary(fileName, out var loadedAtAddress, out var fileLength,
                 forceLoadAddress: Apple2System.BASIC_LOAD_ADDRESS);
             if (!loaded)
             {
                 // If file could not be loaded, probably because it's not supported/implemented by the derived class.
-                return Task.FromResult((int)CommandResult.Ok);
+                return (int)CommandResult.Ok;
             }
             AfterLoadBasic(monitor, loadedAtAddress, fileLength);
-            return Task.FromResult((int)CommandResult.Ok);
-        };
-
-        command.SetHandler(handler, fileNameArg);
+            return (int)CommandResult.Ok;
+        });
         return command;
     }
 
     private static Command BuildSaveBasicCommand(MonitorBase monitor)
     {
-        var fileNameArg = new Argument<string>()
+        var fileNameArg = new Argument<string>("filename")
         {
-            Name = "filename",
             Description = "Name of the Applesoft BASIC file.",
             Arity = ArgumentArity.ExactlyOne
         };
@@ -92,17 +87,16 @@ public class Apple2MonitorCommands : ISystemMonitorCommands
         {
             fileNameArg,
         };
-        command.AddAlias("savebasic");
+        command.Aliases.Add("savebasic");
 
-        Func<string, Task<int>> handler = (string fileName) =>
+        command.SetAction(result =>
         {
+            var fileName = result.GetValue(fileNameArg)!;
             ushort startAddressValue = Apple2System.BASIC_LOAD_ADDRESS;
             var endAddressValue = ((Apple2System)monitor.System).GetBasicProgramEndAddress();
             monitor.SaveBinary(fileName, startAddressValue, endAddressValue, addFileHeaderWithLoadAddress: false);
-            return Task.FromResult((int)CommandResult.Ok);
-        };
-
-        command.SetHandler(handler, fileNameArg);
+            return (int)CommandResult.Ok;
+        });
         return command;
     }
 

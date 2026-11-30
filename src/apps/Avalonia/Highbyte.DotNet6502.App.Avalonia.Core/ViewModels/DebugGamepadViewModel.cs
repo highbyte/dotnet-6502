@@ -3,7 +3,7 @@ using System.Collections.ObjectModel;
 using System.Reactive;
 using Avalonia.Threading;
 using Highbyte.DotNet6502.Systems.Input;
-using ReactiveUI;
+using ReactiveUI.Reactive;
 
 namespace Highbyte.DotNet6502.App.Avalonia.Core.ViewModels;
 

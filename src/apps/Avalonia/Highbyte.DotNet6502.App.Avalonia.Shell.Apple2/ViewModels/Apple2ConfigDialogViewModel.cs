@@ -16,7 +16,7 @@ using Highbyte.DotNet6502.Systems.Apple2.Video;
 using Highbyte.DotNet6502.Systems.Input;
 using Highbyte.DotNet6502.Systems.Utils;
 using Highbyte.DotNet6502.Utils;
-using ReactiveUI;
+using ReactiveUI.Reactive;
 
 namespace Highbyte.DotNet6502.App.Avalonia.Shell.Apple2.ViewModels;
 

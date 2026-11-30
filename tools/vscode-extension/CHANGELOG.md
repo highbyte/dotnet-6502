@@ -3,6 +3,7 @@
 All notable changes to the **6502 Debugger for dotnet-6502** VSCode extension will be documented here.
 
 ## [Unreleased]
+Find locally built .NET 11 emulators when launching a debug session.
 Fix dependency security advisories and require Node.js 22 or later to build and package the extension.
 
 ## [0.4.0] - 2026-09-28

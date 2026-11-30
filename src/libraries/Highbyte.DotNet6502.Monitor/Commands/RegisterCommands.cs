@@ -10,7 +10,7 @@ public static class RegisterCommands
 {
     public static Command ConfigureRegisters(this Command rootCommand, MonitorBase monitor, MonitorVariables monitorVariables)
     {
-        rootCommand.AddCommand(BuildRegistersCommand(monitor, monitorVariables));
+        rootCommand.Add(BuildRegistersCommand(monitor, monitorVariables));
         return rootCommand;
     }
 
@@ -18,9 +18,8 @@ public static class RegisterCommands
     {
 
         // r a
-        var regAArg = new Argument<string>()
+        var regAArg = new Argument<string>("value")
         {
-            Name = "value",
             Description = "Value of A register (hex).",
             Arity = ArgumentArity.ExactlyOne
         }
@@ -30,17 +29,17 @@ public static class RegisterCommands
         {
             regAArg
         };
-        setRegACommand.SetHandler((string reg) =>
+        setRegACommand.SetAction(result =>
         {
+            var reg = result.GetValue(regAArg)!;
             monitor.Cpu.A = byte.Parse(reg, NumberStyles.AllowHexSpecifier, null);
             monitor.WriteOutput($"{OutputGen.GetRegisters(monitor.Cpu)}");
-        }, regAArg);
+        });
 
 
         // r x
-        var regXArg = new Argument<string>()
+        var regXArg = new Argument<string>("value")
         {
-            Name = "value",
             Description = "Value of X register (hex).",
             Arity = ArgumentArity.ExactlyOne
         }
@@ -50,16 +49,16 @@ public static class RegisterCommands
         {
             regXArg
         };
-        setRegXCommand.SetHandler((string reg) =>
+        setRegXCommand.SetAction(result =>
         {
+            var reg = result.GetValue(regXArg)!;
             monitor.Cpu.X = byte.Parse(reg, NumberStyles.AllowHexSpecifier, null);
             monitor.WriteOutput($"{OutputGen.GetRegisters(monitor.Cpu)}");
-        }, regXArg);
+        });
 
         // r y
-        var regYArg = new Argument<string>()
+        var regYArg = new Argument<string>("value")
         {
-            Name = "value",
             Description = "Value of Y register (hex).",
             Arity = ArgumentArity.ExactlyOne
         }
@@ -69,16 +68,16 @@ public static class RegisterCommands
         {
             regYArg
         };
-        setRegYCommand.SetHandler((string reg) =>
+        setRegYCommand.SetAction(result =>
         {
+            var reg = result.GetValue(regYArg)!;
             monitor.Cpu.Y = byte.Parse(reg, NumberStyles.AllowHexSpecifier, null);
             monitor.WriteOutput($"{OutputGen.GetRegisters(monitor.Cpu)}");
-        }, regYArg);
+        });
 
         // r sp
-        var regSPArg = new Argument<string>()
+        var regSPArg = new Argument<string>("value")
         {
-            Name = "value",
             Description = "Value of SP register (hex).",
             Arity = ArgumentArity.ExactlyOne
         }
@@ -88,16 +87,16 @@ public static class RegisterCommands
         {
             regSPArg
         };
-        setRegSPCommand.SetHandler((string reg) =>
+        setRegSPCommand.SetAction(result =>
         {
+            var reg = result.GetValue(regSPArg)!;
             monitor.Cpu.SP = byte.Parse(reg, NumberStyles.AllowHexSpecifier, null);
             monitor.WriteOutput($"{OutputGen.GetPCandSP(monitor.Cpu)}");
-        }, regSPArg);
+        });
 
         // r ps
-        var regPSArg = new Argument<string>()
+        var regPSArg = new Argument<string>("value")
         {
-            Name = "value",
             Description = "Value of PS register (hex).",
             Arity = ArgumentArity.ExactlyOne
         }
@@ -107,16 +106,16 @@ public static class RegisterCommands
         {
             regPSArg
         };
-        setRegPSCommand.SetHandler((string reg) =>
+        setRegPSCommand.SetAction(result =>
         {
+            var reg = result.GetValue(regPSArg)!;
             monitor.Cpu.ProcessorStatus.Value = byte.Parse(reg, NumberStyles.AllowHexSpecifier, null);
             monitor.WriteOutput($"{OutputGen.GetStatus(monitor.Cpu)}");
-        }, regPSArg);
+        });
 
         // r pc
-        var regPCArg = new Argument<string>()
+        var regPCArg = new Argument<string>("value")
         {
-            Name = "value",
             Description = "Value of PC register (hex).",
             Arity = ArgumentArity.ExactlyOne
         }
@@ -126,11 +125,12 @@ public static class RegisterCommands
         {
             regPCArg
         };
-        setRegPCCommand.SetHandler((string reg) =>
+        setRegPCCommand.SetAction(result =>
         {
+            var reg = result.GetValue(regPCArg)!;
             monitor.Cpu.PC = ushort.Parse(reg, NumberStyles.AllowHexSpecifier, null);
             monitor.WriteOutput($"{OutputGen.GetPCandSP(monitor.Cpu)}");
-        }, regPCArg);
+        });
 
         // r
         var command = new Command("r", "Show processor status and registers. CY = #cycles executed. A system's own values (a C64's VIC-II position) follow on a second line.")
@@ -142,8 +142,8 @@ public static class RegisterCommands
             setRegPSCommand,
             setRegPCCommand
         };
-        command.AddAlias("reg");
-        command.SetHandler(() =>
+        command.Aliases.Add("reg");
+        command.SetAction(_ =>
         {
             monitor.WriteOutput(OutputGen.GetProcessorState(monitor.Cpu, includeCycles: true));
             var systemValues = monitor.GetSystemDebugValuesLine();

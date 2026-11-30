@@ -8,62 +8,60 @@
   <ItemGroup>
     <!-- Avalonia packages -->
     <!-- Important: keep version in sync! -->
-    <PackageVersion Include="Avalonia" Version="12.1.5" />
-    <PackageVersion Include="Avalonia.Themes.Fluent" Version="12.1.5" />
-    <PackageVersion Include="Avalonia.Fonts.Inter" Version="12.1.5" />
-    <PackageVersion Include="Avalonia.Desktop" Version="12.1.5" />
-    <PackageVersion Include="Avalonia.iOS" Version="12.1.5" />
-    <PackageVersion Include="Avalonia.Browser" Version="12.1.5" />
-    <PackageVersion Include="Avalonia.Android" Version="12.1.5" />
-    <PackageVersion Include="Avalonia.Skia" Version="12.1.5" />
+    <PackageVersion Include="Avalonia" Version="12.2.0" />
+    <PackageVersion Include="Avalonia.Themes.Fluent" Version="12.2.0" />
+    <PackageVersion Include="Avalonia.Fonts.Inter" Version="12.2.0" />
+    <PackageVersion Include="Avalonia.Desktop" Version="12.2.0" />
+    <PackageVersion Include="Avalonia.iOS" Version="12.2.0" />
+    <PackageVersion Include="Avalonia.Browser" Version="12.2.0" />
+    <PackageVersion Include="Avalonia.Android" Version="12.2.0" />
+    <PackageVersion Include="Avalonia.Skia" Version="12.2.0" />
     <!-- ReactiveUI core: Avalonia.ReactiveUI was deprecated by the Avalonia team;
          we keep ReactiveUI itself (.NET Foundation, actively maintained) and provide
          our own AvaloniaDispatcherScheduler in place of AvaloniaScheduler. -->
-    <PackageVersion Include="ReactiveUI" Version="23.2.28" />
+    <PackageVersion Include="ReactiveUI.Reactive" Version="28.0.0" />
     <!-- Azure packages -->
     <PackageVersion Include="Azure.AI.OpenAI" Version="1.0.0-beta.11" />
     <!-- Benchmarking -->
-    <PackageVersion Include="BenchmarkDotNet" Version="0.15.6" />
+    <PackageVersion Include="BenchmarkDotNet" Version="0.15.8" />
     <!-- Blazor packages -->
     <PackageVersion Include="Blazored.LocalStorage" Version="4.5.0" />
     <PackageVersion Include="Blazored.Modal" Version="7.3.1" />
     <!-- Testing packages -->
-    <PackageVersion Include="coverlet.collector" Version="6.0.4" />
+    <PackageVersion Include="coverlet.collector" Version="10.1.1" />
     <!-- Microsoft Extensions packages -->
-    <PackageVersion Include="Microsoft.AspNetCore.Components.Web" Version="10.0.0" />
-    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.0" />
-    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.0" />
-    <PackageVersion Include="Microsoft.AspNetCore.WebUtilities" Version="10.0.15" />
-    <PackageVersion Include="Microsoft.Extensions.Configuration" Version="10.0.0" />
-    <PackageVersion Include="Microsoft.Extensions.Configuration.Binder" Version="10.0.0" />
-    <PackageVersion Include="Microsoft.Extensions.Configuration.FileExtensions" Version="10.0.0" />
-    <PackageVersion Include="Microsoft.Extensions.Configuration.Json" Version="10.0.0" />
-    <PackageVersion Include="Microsoft.Extensions.Configuration.UserSecrets" Version="10.0.0" />
-    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.0" />
-    <!-- 10.0.7: pulled in transitively by Microsoft.Extensions.Logging.Abstractions 10.0.7 (Terminal.Gui). -->
-    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.7" />
-    <PackageVersion Include="Microsoft.Extensions.Logging" Version="10.0.0" />
-    <!-- 10.0.7: minimum required by Terminal.Gui 2.4.5 (avoids NU1605 downgrade). -->
-    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.7" />
-    <PackageVersion Include="Microsoft.Extensions.Logging.Configuration" Version="10.0.0" />
-    <PackageVersion Include="Microsoft.Extensions.Logging.Console" Version="10.0.0" />
-    <PackageVersion Include="Microsoft.Extensions.ObjectPool" Version="10.0.0" />
+    <PackageVersion Include="Microsoft.AspNetCore.Components.Web" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.AspNetCore.WebUtilities" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.Binder" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.FileExtensions" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.Json" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.UserSecrets" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Logging" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Configuration" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Console" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.ObjectPool" Version="11.0.0" />
     <!-- Microsoft Testing packages -->
-    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.0.1" />
-    <PackageVersion Include="Microsoft.VisualStudio.DiagnosticsHub.BenchmarkDotNetDiagnosers" Version="18.0.36525.3" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageVersion Include="Microsoft.VisualStudio.DiagnosticsHub.BenchmarkDotNetDiagnosers" Version="18.13.37903.2" />
     <!-- MoonSharp Lua interpreter -->
     <PackageVersion Include="MoonSharp" Version="2.0.0" />
     <!-- MonoGame -->
-    <PackageVersion Include="MonoGame.Framework.DesktopGL" Version="3.8.4.1" />
+    <PackageVersion Include="MonoGame.Framework.DesktopGL" Version="3.8.6.1" />
     <!-- NAudio -->
-    <PackageVersion Include="NAudio.Core" Version="2.2.1" />
+    <PackageVersion Include="NAudio.Core" Version="3.3.0" />
     <!-- Native File Dialog -->
     <PackageVersion Include="NativeFileDialogSharp" Version="0.6.0-alpha" />
     <!-- Publishing -->
     <PackageVersion Include="PublishSPAforGitHubPages.Build" Version="3.0.3" />
     <!-- SadConsole -->
-    <PackageVersion Include="SadConsole.Extended" Version="10.6.0" />
-    <PackageVersion Include="SadConsole.Host.MonoGame" Version="10.6.0" />
+    <PackageVersion Include="SadConsole.Extended" Version="10.10.1" />
+    <PackageVersion Include="SadConsole.Host.MonoGame" Version="10.10.1" />
     <!-- Silk.NET packages -->
     <PackageVersion Include="Silk.NET.Input" Version="2.23.0" />
     <PackageVersion Include="Silk.NET.OpenAL" Version="2.23.0" />
@@ -74,34 +72,34 @@
     <PackageVersion Include="Silk.NET.SDL" Version="2.23.0" />
     <PackageVersion Include="Silk.NET.Windowing" Version="2.23.0" />
     <!-- SkiaSharp -->
-    <!-- Avalonia 12.1 supports SkiaSharp 4 when explicitly referenced; keep native assets aligned. -->
-    <PackageVersion Include="SkiaSharp" Version="4.154.0" />
-    <PackageVersion Include="SkiaSharp.NativeAssets.Linux" Version="4.154.0" />
-    <PackageVersion Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.154.0" />
-    <PackageVersion Include="SkiaSharp.NativeAssets.macOS" Version="4.154.0" />
-    <PackageVersion Include="SkiaSharp.NativeAssets.Win32" Version="4.154.0" />
-    <PackageVersion Include="SkiaSharp.NativeAssets.WebAssembly" Version="4.154.0" />
-    <PackageVersion Include="SkiaSharp.Views.Blazor" Version="4.154.0" />
+    <!-- Keep native assets aligned. SkiaSharp 4.157+ triggers a Mono WASM AOT crash with SDK 11.0.100 (mono/SkiaSharp#5840). -->
+    <PackageVersion Include="SkiaSharp" Version="4.156.3" />
+    <PackageVersion Include="SkiaSharp.NativeAssets.Linux" Version="4.156.3" />
+    <PackageVersion Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.156.3" />
+    <PackageVersion Include="SkiaSharp.NativeAssets.macOS" Version="4.156.3" />
+    <PackageVersion Include="SkiaSharp.NativeAssets.Win32" Version="4.156.3" />
+    <PackageVersion Include="SkiaSharp.NativeAssets.WebAssembly" Version="4.156.3" />
+    <PackageVersion Include="SkiaSharp.Views.Blazor" Version="4.156.3" />
     <!-- SourceLink -->
-    <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="10.0.401" />
-    <!-- Pin patched MessagePack packages (fixes GHSA-2f33-pr97-265q and GHSA-qhrr-8q5h-9q3h) until StreamJsonRpc moves its transitive baseline. -->
-    <PackageVersion Include="MessagePack" Version="2.5.307" />
-    <PackageVersion Include="MessagePack.Annotations" Version="2.5.307" />
+    <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="11.0.100" />
+    <!-- Keep MessagePack and its annotations aligned for StreamJsonRpc. -->
+    <PackageVersion Include="MessagePack" Version="3.1.12" />
+    <PackageVersion Include="MessagePack.Annotations" Version="3.1.12" />
     <!-- StreamJsonRpc for Debug Adapter Protocol -->
-    <PackageVersion Include="StreamJsonRpc" Version="2.19.27" />
+    <PackageVersion Include="StreamJsonRpc" Version="2.26.150" />
     <!-- Terminal.Gui v2 (interactive TUI host app) -->
-    <PackageVersion Include="Terminal.Gui" Version="2.4.5" />
+    <PackageVersion Include="Terminal.Gui" Version="2.6.0" />
     <!-- System packages -->
-    <PackageVersion Include="System.CommandLine" Version="2.0.0-beta4.22272.1" />
-    <PackageVersion Include="System.Net.Http.Json" Version="10.0.0" />
+    <PackageVersion Include="System.CommandLine" Version="3.0.0" />
+    <PackageVersion Include="System.Net.Http.Json" Version="11.0.0" />
     <!-- Text and clipboard -->
     <PackageVersion Include="TextCopy" Version="6.2.1" />
     <!-- Toolbelt -->
-    <PackageVersion Include="Toolbelt.Blazor.Gamepad" Version="9.0.0" />
+    <PackageVersion Include="Toolbelt.Blazor.Gamepad" Version="10.0.0" />
     <!-- Xamarin -->
-    <PackageVersion Include="Xamarin.AndroidX.Core.SplashScreen" Version="1.0.1.15" />
+    <PackageVersion Include="Xamarin.AndroidX.Core.SplashScreen" Version="1.2.0.3" />
     <!-- xUnit testing -->
     <PackageVersion Include="xunit" Version="2.9.3" />
-    <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.5" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
   </ItemGroup>
 </Project>

@@ -70,15 +70,15 @@ public class SynthSignalProvider : ISampleProvider
         return LfoGain * Math.Sin(n * multiple);
     }
 
-    public int Read(float[] buffer, int offset, int count)
+    public int Read(Span<float> buffer)
     {
-        var outIndex = offset;
+        var outIndex = 0;
 
         // Generator current value
         double sampleValue;
 
         // Complete Buffer
-        for (var sampleCount = 0; sampleCount < count / _waveFormat.Channels; sampleCount++)
+        for (var sampleCount = 0; sampleCount < buffer.Length / _waveFormat.Channels; sampleCount++)
         {
             switch (Type)
             {
@@ -191,7 +191,7 @@ public class SynthSignalProvider : ISampleProvider
                     buffer[outIndex++] = (float)sampleValue;
             }
         }
-        return count;
+        return buffer.Length;
     }
 
     private double NextRandomTwo()

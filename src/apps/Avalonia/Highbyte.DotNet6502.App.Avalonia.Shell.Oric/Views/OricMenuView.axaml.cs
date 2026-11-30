@@ -1,3 +1,4 @@
+using System.Windows.Input;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -162,7 +163,7 @@ public partial class OricMenuView : UserControl
                         AppFilePickerFileType.AllFiles,
                     ]));
             if (selectedFile != null && ViewModel != null)
-                _ = ViewModel.LoadBasicTapFileCommand.Execute(selectedFile.Bytes);
+                ((ICommand)ViewModel.LoadBasicTapFileCommand).Execute(selectedFile.Bytes);
         });
 
     private void OpenConfig_Click(object? sender, global::Avalonia.Interactivity.RoutedEventArgs e)

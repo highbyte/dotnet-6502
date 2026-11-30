@@ -560,7 +560,6 @@
         finally
         {
             _isLoadingC64Roms = false;
-            this.StateHasChanged();
         }
     }
 
@@ -613,7 +612,6 @@
             }
         }
         _isLoadingC64Roms = false;
-        this.StateHasChanged();
     }
 
     private void OnRenderProviderChanged(ChangeEventArgs e)

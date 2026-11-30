@@ -740,7 +740,6 @@
         var programInfo = _preloadedPrograms[SelectedPreloadedDisk];
         _isLoadingPreloadedDisk = true;
         _latestPreloadedDiskError = "";
-        StateHasChanged(); // Update UI to show loading state
 
         try
         {
@@ -790,7 +789,6 @@
         finally
         {
             _isLoadingPreloadedDisk = false;
-            StateHasChanged(); // Update UI to show finished loading state
         }
 
     }

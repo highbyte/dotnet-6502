@@ -5,8 +5,8 @@ $RepoRoot = Resolve-Path (Join-Path $ScriptDir '..\..')
 
 $HeadlessProject = Join-Path $RepoRoot 'src/apps/Highbyte.DotNet6502.App.Headless/Highbyte.DotNet6502.App.Headless.csproj'
 $RemoteProject = Join-Path $RepoRoot 'src/apps/Highbyte.DotNet6502.App.RemoteClient/Highbyte.DotNet6502.App.RemoteClient.csproj'
-$HeadlessOut = Join-Path $RepoRoot 'src/apps/Highbyte.DotNet6502.App.Headless/bin/Debug/net10.0'
-$RemoteOut = Join-Path $RepoRoot 'src/apps/Highbyte.DotNet6502.App.RemoteClient/bin/Debug/net10.0'
+$HeadlessOut = Join-Path $RepoRoot 'src/apps/Highbyte.DotNet6502.App.Headless/bin/Debug/net11.0'
+$RemoteOut = Join-Path $RepoRoot 'src/apps/Highbyte.DotNet6502.App.RemoteClient/bin/Debug/net11.0'
 $HeadlessDll = Join-Path $HeadlessOut 'Highbyte.DotNet6502.App.Headless.dll'
 $RemoteDll = Join-Path $RemoteOut 'Highbyte.DotNet6502.App.RemoteClient.dll'
 $AppSettingsPath = Join-Path $HeadlessOut 'appsettings.Development.json'

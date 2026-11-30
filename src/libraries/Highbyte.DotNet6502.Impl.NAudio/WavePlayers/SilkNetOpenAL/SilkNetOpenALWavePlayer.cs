@@ -116,13 +116,13 @@ public class SilkNetOpenALWavePlayer : IWavePlayer
         for (var i = 0; i < alBuffers.Length; i++)
         {
             //read source
-            _sourceProvider!.Read(_sourceBuffer, 0, _sourceBuffer!.Length);
+            _sourceProvider!.Read(_sourceBuffer!);
 
             CheckAndRaiseStopOnALError();
 
             //fill and queue buffer
             //AL.BufferData(alBuffers[i], _sourceALFormat, _sourceBuffer, _sourceBuffer.Length, _sourceProvider.WaveFormat.SampleRate);
-            Al!.BufferData(alBuffers[i], _sourceALFormat, _sourceBuffer, _sourceProvider.WaveFormat.SampleRate);
+            Al!.BufferData(alBuffers[i], _sourceALFormat, _sourceBuffer!, _sourceProvider!.WaveFormat.SampleRate);
 
             CheckAndRaiseStopOnALError();
 

@@ -1,3 +1,4 @@
+using System.Windows.Input;
 using System;
 using System.IO;
 using System.Threading.Tasks;
@@ -514,8 +515,7 @@ public partial class C64MenuView : UserControl
             {
                 try
                 {
-                    // Fire and forget - let the ReactiveCommand handle scheduling and execution. This works in WebAssembly because we're not subscribing to the observable
-                    _ = ViewModel!.LoadBasicFileCommand.Execute(selectedFile.Bytes);
+                    ((ICommand)ViewModel!.LoadBasicFileCommand).Execute(selectedFile.Bytes);
                 }
                 catch (Exception ex)
                 {
@@ -597,8 +597,7 @@ public partial class C64MenuView : UserControl
             {
                 try
                 {
-                    // Fire and forget - let the ReactiveCommand handle scheduling and execution. This works in WebAssembly because we're not subscribing to the observable
-                    _ = ViewModel!.LoadBinaryFileCommand.Execute(selectedFile.Bytes);
+                    ((ICommand)ViewModel!.LoadBinaryFileCommand).Execute(selectedFile.Bytes);
                 }
                 catch (Exception ex)
                 {

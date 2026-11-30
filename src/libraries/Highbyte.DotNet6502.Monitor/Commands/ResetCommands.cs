@@ -8,7 +8,7 @@ public static class ResetCommands
 {
     public static Command ConfigureReset(this Command rootCommand, MonitorBase monitor, MonitorVariables monitorVariables)
     {
-        rootCommand.AddCommand(BuildResetCommand(monitor, monitorVariables));
+        rootCommand.Add(BuildResetCommand(monitor, monitorVariables));
         return rootCommand;
     }
 
@@ -18,10 +18,10 @@ public static class ResetCommands
         var command = new Command("reset", "Resets the computer (soft, memory intact).")
         {
         };
-        command.SetHandler(() =>
+        command.SetAction(_ =>
         {
             monitor.Cpu.Reset(monitor.Mem); // A soft reset, memory not cleared.
-            return Task.FromResult((int)CommandResult.Continue);
+            return (int)CommandResult.Continue;
         });
 
         return command;

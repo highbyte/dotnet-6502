@@ -1,6 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
@@ -84,7 +84,7 @@
     <PackageReference Include="Avalonia.Skia" />
     <!-- TODO: re-add Avalonia.Diagnostics (DEBUG-only DevTools) once a 12.x release is published. -->
     <!-- Avalonia.ReactiveUI was deprecated for v12; we use ReactiveUI core + our own AvaloniaDispatcherScheduler. -->
-    <PackageReference Include="ReactiveUI" />
+    <PackageReference Include="ReactiveUI.Reactive" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
     <PackageReference Include="SkiaSharp.NativeAssets.WebAssembly" />
   </ItemGroup>

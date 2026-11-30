@@ -1,3 +1,4 @@
+using System.Windows.Input;
 using System;
 using System.Threading;
 using System.Threading.Tasks;
@@ -196,7 +197,7 @@ public partial class Vic20MenuView : UserControl
             {
                 try
                 {
-                    _ = ViewModel!.LoadBasicFileCommand.Execute(selectedFile.Bytes);
+                    ((ICommand)ViewModel!.LoadBasicFileCommand).Execute(selectedFile.Bytes);
                 }
                 catch (Exception ex)
                 {
@@ -253,7 +254,7 @@ public partial class Vic20MenuView : UserControl
             {
                 try
                 {
-                    _ = ViewModel!.LoadBinaryFileCommand.Execute(selectedFile.Bytes);
+                    ((ICommand)ViewModel!.LoadBinaryFileCommand).Execute(selectedFile.Bytes);
                 }
                 catch (Exception ex)
                 {

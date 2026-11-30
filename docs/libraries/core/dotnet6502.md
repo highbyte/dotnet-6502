@@ -139,7 +139,7 @@ dotnet add package Highbyte.DotNet6502 --prerelease
 - Clone this repo: `git clone https://github.com/highbyte/dotnet-6502.git`
 - Change dir to library: `cd dotnet-6502/src/libraries/Highbyte.DotNet6502`
 - Build library: `dotnet build`
-- In your app, add a `.dll` reference to `./bin/Debug/net10.0/Highbyte.DotNet6502.dll`
+- In your app, add a `.dll` reference to `./bin/Debug/net11.0/Highbyte.DotNet6502.dll`
 
 ## Examples
 
