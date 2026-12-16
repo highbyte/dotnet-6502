@@ -1,0 +1,10 @@
+<Project>
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)..'))" />
+
+  <PropertyGroup>
+    <!-- These integration tests exercise the desktop, terminal, and headless hosts. -->
+    <HostIntegrationTestTargetFramework>net11.0</HostIntegrationTestTargetFramework>
+    <LibraryAndHostTestTargetFrameworks>$(LibraryTargetFrameworks)</LibraryAndHostTestTargetFrameworks>
+    <LibraryAndHostTestTargetFrameworks Condition="!$([System.String]::Copy(';$(LibraryTargetFrameworks);').Contains(';$(HostIntegrationTestTargetFramework);'))">$(LibraryTargetFrameworks);$(HostIntegrationTestTargetFramework)</LibraryAndHostTestTargetFrameworks>
+  </PropertyGroup>
+</Project>

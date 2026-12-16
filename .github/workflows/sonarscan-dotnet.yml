@@ -93,9 +93,9 @@ jobs:
             && echo '1bec9cca2ec689b1e80245b84f2b53c9441d1aa6daccf2ceb27490768bffa95954fa585bd275def31069d874d543d9ba9e6591fe9ade2dbd9f34ec5c0fd0050c  /tmp/dotnet-sdk.tar.gz' | sha512sum --check --status
             && tar --extract --gzip --file /tmp/dotnet-sdk.tar.gz --directory /usr/share/dotnet
           # Optional command arguments to 'dotnet build'
-          dotnetBuildArguments: ./tests/Highbyte.DotNet6502.Tests
+          dotnetBuildArguments: ./tests/Highbyte.DotNet6502.Tests --framework net11.0
           # Optional command arguments to dotnet test
-          dotnetTestArguments: ./tests/Highbyte.DotNet6502.Tests --filter TestType!=Integration --logger trx --collect:"XPlat Code Coverage" -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=opencover
+          dotnetTestArguments: ./tests/Highbyte.DotNet6502.Tests --framework net11.0 --filter TestType!=Integration --logger trx --collect:"XPlat Code Coverage" -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=opencover
           # Optional extra command arguments the the SonarScanner 'begin' command
           # Coverage is measured only for the core CPU emulator library Highbyte.DotNet6502.
           # The inclusion filter is exact-name: sibling dirs Highbyte.DotNet6502.Impl.*

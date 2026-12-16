@@ -7,7 +7,8 @@ Requirements and local development setup.
 - Windows, Linux, or Mac.
 
 - [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0) 11.0.100 or a later
-  11.0.1xx patch installed, as specified in `global.json`.
+  11.0.1xx patch installed, as specified in `global.json`. To run all library tests, also install
+  the runtimes for any additional library targets.
 
 - *Browser project specifics:* To enable build of the browser projects in the solution (Blazor WASM and Avalonia Browser), install the WebAssembly build tools:
     - In the command prompt, change current directory to where the repo is checked out, and run `dotnet workload restore`.
@@ -19,13 +20,24 @@ Requirements and local development setup.
     - Visual Studio 2026 (Windows)
     - Or other preferred editor.
 
+## Target frameworks
+
+The goal is for reusable libraries to target the stable .NET releases still supported by Microsoft.
+New targets are added as time and dependencies allow, and older targets are generally dropped after
+Microsoft ends support. Apps and host-specific plugins typically target a single .NET version.
+
+The reusable library targets are declared in `LibraryTargetFrameworks` in the
+[root Directory.Build.props](https://github.com/highbyte/dotnet-6502/blob/master/Directory.Build.props).
+The libraries use C# 14, and the core CPU NuGet package includes a DLL for each target.
+
 ## Tests
 
 The [XUnit](https://xunit.net/) library is used.
 
-Tests are currently focused on the core `Highbyte.DotNet6502` library. Most of its code has been developed with a test-first approach.
-
-Tests may expand to parts of system-specific logic code such as `Highbyte.DotNet6502.Systems.Commodore64`.
+The core, monitor, systems, and update library tests run on each configured library target. Tests
+that reference app-specific projects run on the host's target framework. Run the full suite with
+`dotnet test dotnet-6502.slnx` or select one framework in an individual test project with
+`dotnet test -f <target-framework>`.
 
 The browser apps (Blazor WASM and Avalonia Browser) additionally have a [Playwright](https://playwright.dev/) smoke test under `tests/wasm-smoke/` that publishes the apps with the release Release/AOT flags and verifies the result boots in headless Chromium. See [WASM AOT publish smoke tests](#wasm-aot-publish-smoke-tests) below.
 

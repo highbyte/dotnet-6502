@@ -1,11 +1,13 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net11.0</TargetFramework>
+    <TargetFrameworks>$(LibraryAndHostTestTargetFrameworks)</TargetFrameworks>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
 
     <IsPackable>false</IsPackable>
+    <!-- Both runs can download ROMs into the same cache. -->
+    <TestTfmsInParallel>false</TestTfmsInParallel>
   </PropertyGroup>
 
   <ItemGroup>
@@ -33,6 +35,15 @@
     <ProjectReference Include="..\..\src\libraries\Highbyte.DotNet6502.Systems\Highbyte.DotNet6502.Systems.csproj" />
     <ProjectReference Include="..\..\src\libraries\Highbyte.DotNet6502.Remoting\Highbyte.DotNet6502.Remoting.csproj" />
     <ProjectReference Include="..\..\src\libraries\Highbyte.DotNet6502.Scripting.MoonSharp\Highbyte.DotNet6502.Scripting.MoonSharp.csproj" />
+    <ProjectReference Include="..\..\src\libraries\Highbyte.DotNet6502.Systems.Apple2\Highbyte.DotNet6502.Systems.Apple2.csproj" />
+    <ProjectReference Include="..\..\src\libraries\Highbyte.DotNet6502.Systems.Commodore64\Highbyte.DotNet6502.Systems.Commodore64.csproj" />
+    <ProjectReference Include="..\..\src\libraries\Highbyte.DotNet6502.Systems.Generic\Highbyte.DotNet6502.Systems.Generic.csproj" />
+    <ProjectReference Include="..\..\src\libraries\Highbyte.DotNet6502.Systems.Oric\Highbyte.DotNet6502.Systems.Oric.csproj" />
+    <ProjectReference Include="..\..\src\libraries\Highbyte.DotNet6502.Systems.Vic20\Highbyte.DotNet6502.Systems.Vic20.csproj" />
+  </ItemGroup>
+
+  <!-- Host integration tests use the same framework as the app. -->
+  <ItemGroup Condition="'$(TargetFramework)' == '$(HostIntegrationTestTargetFramework)'">
     <ProjectReference Include="..\..\src\libraries\Highbyte.DotNet6502.Impl.Avalonia\Highbyte.DotNet6502.Impl.Avalonia.csproj" />
     <ProjectReference Include="..\..\src\libraries\Highbyte.DotNet6502.Impl.Avalonia.Commodore64\Highbyte.DotNet6502.Impl.Avalonia.Commodore64.csproj" />
     <ProjectReference Include="..\..\src\libraries\Highbyte.DotNet6502.Impl.Avalonia.Generic\Highbyte.DotNet6502.Impl.Avalonia.Generic.csproj" />
@@ -40,11 +51,17 @@
     <ProjectReference Include="..\..\src\libraries\Highbyte.DotNet6502.Impl.Terminal.Oric\Highbyte.DotNet6502.Impl.Terminal.Oric.csproj" />
     <ProjectReference Include="..\..\src\libraries\Highbyte.DotNet6502.Impl.Terminal\Highbyte.DotNet6502.Impl.Terminal.csproj" />
     <ProjectReference Include="..\..\src\libraries\Highbyte.DotNet6502.Impl.Terminal.Apple2\Highbyte.DotNet6502.Impl.Terminal.Apple2.csproj" />
-    <ProjectReference Include="..\..\src\libraries\Highbyte.DotNet6502.Systems.Apple2\Highbyte.DotNet6502.Systems.Apple2.csproj" />
-    <ProjectReference Include="..\..\src\libraries\Highbyte.DotNet6502.Systems.Commodore64\Highbyte.DotNet6502.Systems.Commodore64.csproj" />
-    <ProjectReference Include="..\..\src\libraries\Highbyte.DotNet6502.Systems.Generic\Highbyte.DotNet6502.Systems.Generic.csproj" />
-    <ProjectReference Include="..\..\src\libraries\Highbyte.DotNet6502.Systems.Oric\Highbyte.DotNet6502.Systems.Oric.csproj" />
-    <ProjectReference Include="..\..\src\libraries\Highbyte.DotNet6502.Systems.Vic20\Highbyte.DotNet6502.Systems.Vic20.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' != '$(HostIntegrationTestTargetFramework)'">
+    <Compile Remove="Apple2/Apple2TerminalSupportTests.cs" />
+    <Compile Remove="AvaloniaInputHandlerContextTests.cs" />
+    <Compile Remove="Commodore64/AvaloniaC64HostConfigTests.cs" />
+    <Compile Remove="Generic/AvaloniaGenericInputHandlerTests.cs" />
+    <Compile Remove="Oric/OricHeadlessIntegrationTests.cs" />
+    <Compile Remove="Oric/OricTerminalSupportTests.cs" />
+    <Compile Remove="Oric/OricVideoCommandStreamTests.cs" />
+    <Compile Remove="Recording/HostRecordingTests.Avalonia.cs" />
   </ItemGroup>
 
 </Project>
