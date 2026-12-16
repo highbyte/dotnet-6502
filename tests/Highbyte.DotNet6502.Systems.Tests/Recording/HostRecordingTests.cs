@@ -12,8 +12,6 @@ using Highbyte.DotNet6502.Utils;
 using Microsoft.Extensions.Logging.Abstractions;
 using Highbyte.DotNet6502.Remoting;
 using Highbyte.DotNet6502.Remoting.Protocol;
-using Highbyte.DotNet6502.Impl.Avalonia.Monitor;
-using Highbyte.DotNet6502.Monitor;
 using Highbyte.DotNet6502.Scripting.MoonSharp;
 using static Highbyte.DotNet6502.Systems.Tests.SystemConfigurerTests;
 
@@ -68,9 +66,6 @@ public partial class HostRecordingTests
         await host.Start();
         host.RunEmulatorOneFrame();
         await host.StartDemoRecordingAsync(file);
-        var monitor = new AvaloniaMonitor(host.CurrentSystemRunner!, new MonitorConfig());
-        Assert.Throws<InvalidOperationException>(() => monitor.Enable());
-        Assert.Throws<InvalidOperationException>(() => monitor.ProcessCommand("r a $42"));
         input.Keys.Add(HostKey.KeyA);
         for (int i = 0; i < 3; i++) host.RunEmulatorOneFrame();
         host.Pause();

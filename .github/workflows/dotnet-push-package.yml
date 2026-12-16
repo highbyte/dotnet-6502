@@ -25,7 +25,7 @@ jobs:
       id-token: write
     steps:
       # Checkout the code
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           fetch-depth: 0
 
@@ -50,6 +50,8 @@ jobs:
 
           changed_files="$(git diff --name-only "$previous_tag" HEAD -- \
             src/libraries/Highbyte.DotNet6502/ \
+            src/libraries/Directory.Build.props \
+            Directory.Build.props \
             Directory.Packages.props \
             .github/workflows/dotnet-push-package.yml)"
 
@@ -65,7 +67,7 @@ jobs:
       # Install .NET Core SDK
       - name: Setup .NET
         if: steps.core_changes.outputs.should_publish == 'true'
-        uses: actions/setup-dotnet@v5
+        uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
         with:
           dotnet-version: 11.0.x
 
@@ -81,6 +83,19 @@ jobs:
 
           dotnet build "${PROJECT_FILE}" -c "${CONFIGURATION}" /Property:Version="$VERSION"
           dotnet pack "${PROJECT_FILE}" --no-build -c "${CONFIGURATION}" -p:PackageVersion="$VERSION" -o out
+
+      - name: Verify the packaged library targets
+        if: steps.core_changes.outputs.should_publish == 'true'
+        shell: bash
+        run: |
+          target_frameworks="$(dotnet msbuild "$PROJECT_FILE" -nologo -getProperty:TargetFrameworks)"
+          test -n "$target_frameworks"
+          IFS=';' read -r -a frameworks <<< "$target_frameworks"
+
+          package_contents="$(unzip -Z1 out/Highbyte.DotNet6502.*.nupkg)"
+          for framework in "${frameworks[@]}"; do
+            grep -Fx "lib/${framework}/Highbyte.DotNet6502.dll" <<< "$package_contents"
+          done
 
       # Exchange the GitHub Actions OIDC token for a short-lived, single-use NuGet API key.
       - name: NuGet login (OIDC to temporary API key)

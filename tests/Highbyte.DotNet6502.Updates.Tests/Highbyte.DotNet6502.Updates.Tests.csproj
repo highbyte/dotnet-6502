@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net11.0</TargetFramework>
+    <TargetFrameworks>$(LibraryAndHostTestTargetFrameworks)</TargetFrameworks>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
 
@@ -22,8 +22,16 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\apps\Avalonia\Highbyte.DotNet6502.App.Avalonia.Desktop\Highbyte.DotNet6502.App.Avalonia.Desktop.csproj" />
     <ProjectReference Include="..\..\src\libraries\Highbyte.DotNet6502.Updates\Highbyte.DotNet6502.Updates.csproj" />
+  </ItemGroup>
+
+  <!-- Host integration tests use the same framework as the app. -->
+  <ItemGroup Condition="'$(TargetFramework)' == '$(HostIntegrationTestTargetFramework)'">
+    <ProjectReference Include="..\..\src\apps\Avalonia\Highbyte.DotNet6502.App.Avalonia.Desktop\Highbyte.DotNet6502.App.Avalonia.Desktop.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' != '$(HostIntegrationTestTargetFramework)'">
+    <Compile Remove="DesktopAppUpdateServiceTests.cs" />
   </ItemGroup>
 
 </Project>

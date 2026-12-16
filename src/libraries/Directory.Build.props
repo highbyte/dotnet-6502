@@ -1,0 +1,9 @@
+<Project>
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)..'))" />
+
+  <!-- Host adapters and plugins follow the framework of the apps that load them. -->
+  <PropertyGroup Condition="!$([System.Text.RegularExpressions.Regex]::IsMatch('$(MSBuildProjectName)', '^Highbyte\.DotNet6502\.Impl\.(AspNet|Avalonia|Browser|Headless|SadConsole|SilkNet|Terminal)(\.|$)'))">
+    <TargetFrameworks>$(LibraryTargetFrameworks)</TargetFrameworks>
+    <LangVersion>14.0</LangVersion>
+  </PropertyGroup>
+</Project>
