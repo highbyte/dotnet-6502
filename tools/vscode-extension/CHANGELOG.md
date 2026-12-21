@@ -4,6 +4,12 @@ All notable changes to the **6502 Debugger for dotnet-6502** VSCode extension wi
 
 ## [Unreleased]
 
+## [0.4.3] - 2026-12-21
+Add the missing Marketplace changelog entry for 0.4.2.
+
+## [0.4.2] - 2026-12-21
+Verify Trusted Publishing for the VS Code Marketplace without changing debugger behavior.
+
 ## [0.4.1] - 2026-11-30
 Find locally built .NET 11 emulators when launching a debug session.
 Fix dependency security advisories and require Node.js 22 or later to build and package the extension.
