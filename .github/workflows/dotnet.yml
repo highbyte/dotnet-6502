@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
   push:
-    branches: [ master ]
+    branches: [ master, feature/windows-test-timing ]
     paths-ignore:
       - 'docs/**'
       - 'includes/**'
@@ -66,8 +66,39 @@ jobs:
         path: ${{ github.workspace }}/.test-roms
         key: c64-test-roms-901227-03-901226-01-901225-01
 
+    - name: Measure browser timer and host recording tests in isolation
+      if: github.ref == 'refs/heads/feature/windows-test-timing'
+      id: isolated
+      continue-on-error: true
+      env:
+        DOTNET6502_C64_ROM_DIR: ${{ github.workspace }}/.test-roms/c64
+        DOTNET6502_DOWNLOAD_TEST_ROMS: "true"
+      run: |
+        $PSNativeCommandUseErrorActionPreference = $false
+        $project = 'tests/Highbyte.DotNet6502.Systems.Tests'
+        $failed = $false
+        Write-Host "Processor count: $([Environment]::ProcessorCount)"
+        dotnet --list-runtimes
+        foreach ($attempt in 1..10) {
+          foreach ($tfm in 'net10.0', 'net11.0') {
+            Write-Host "Browser timer $tfm attempt $attempt"
+            dotnet test $project --no-build -f $tfm --verbosity normal --filter 'FullyQualifiedName~BrowserFrameTimerTests.OverrunningFramesLetTheUiDispatcherReturnToTheBrowser' -- RunConfiguration.TreatNoTestsAsError=true
+            if ($LASTEXITCODE -ne 0) { $failed = $true }
+          }
+        }
+        foreach ($tfm in 'net10.0', 'net11.0') {
+          Write-Host "Host recording $tfm"
+          dotnet test $project --no-build -f $tfm --verbosity normal --filter 'FullyQualifiedName~.Recording.HostRecordingTests.' -- RunConfiguration.TreatNoTestsAsError=true
+          if ($LASTEXITCODE -ne 0) { $failed = $true }
+        }
+        if ($failed) { exit 1 }
+
     - name: Test
       env:
         DOTNET6502_C64_ROM_DIR: ${{ github.workspace }}/.test-roms/c64
         DOTNET6502_DOWNLOAD_TEST_ROMS: "true"
       run: dotnet test dotnet-6502.slnx --no-build --verbosity normal
+
+    - name: Report isolated failures after the full solution run
+      if: steps.isolated.outcome == 'failure'
+      run: throw 'At least one isolated test run failed.'
