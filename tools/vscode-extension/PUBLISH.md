@@ -2,31 +2,23 @@
 
 ## One-time setup
 
-### 1. Create a Visual Studio Marketplace publisher account
+1. Sign in to [Visual Studio Marketplace publisher management](https://marketplace.visualstudio.com/manage) and open the `highbyte` publisher.
+2. Select **Trusted Publishing**, then expand **Create**.
+3. Enter these policy settings.
 
-- Go to https://marketplace.visualstudio.com/manage
-- Sign in with your Microsoft account
-- Create a publisher with ID `highbyte`
+   | Field | Value |
+   | --- | --- |
+   | Policy name | `dotnet-6502 VS Code release` |
+   | Repository owner | `highbyte` |
+   | Repository | `dotnet-6502` |
+   | Workflow | `release-vscode-extension.yml` |
+   | Environment | Leave blank |
 
-Optional but recommended:
-- Add your GitHub profile (https://github.com/highbyte) as the Company Web Site
-- Verify your domain to get a verified publisher badge
+4. Select **Create**.
+5. After the OIDC workflow is on `master`, follow the release steps below for the next new version. Check that the **Publish to VSCode Marketplace** step succeeds in GitHub Actions and that the version appears in the Marketplace.
+6. After the first successful OIDC release, remove the old `VSCE_PAT` Actions secret if it is unused.
 
-### 2. Generate an Azure DevOps Personal Access Token (PAT)
-
-- Go to https://dev.azure.com and sign in with the **same** Microsoft account
-- User Settings → Personal Access Tokens → New Token
-- Set scope: **Marketplace → Manage**
-- Copy the generated token (it is only shown once)
-
-### 3. Add the PAT as a GitHub Actions secret
-
-- Go to the GitHub repo → Settings → Secrets and variables → Actions
-- Create a new repository secret:
-  - Name: `VSCE_PAT`
-  - Value: the PAT from the previous step
-
-> The PAT has an expiry date. When it expires, generate a new one and update the `VSCE_PAT` secret.
+See [Microsoft's Trusted Publishing guide](https://developer.microsoft.com/blog/trusted-publishing-visual-studio-marketplace/#get-started-with-github-actions) for details.
 
 ---
 
