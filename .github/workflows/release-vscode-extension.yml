@@ -4,8 +4,8 @@
 # The VSCode Marketplace only accepts major.minor.patch, so the suffix is stripped from package.json
 # but used to determine whether to pass --pre-release to vsce.
 #
-# Requires a VSCE_PAT secret configured in GitHub repo settings:
-#   Azure DevOps -> User Settings -> Personal Access Tokens -> scope: Marketplace (Manage)
+# Requires a Marketplace Trusted Publishing policy for this workflow.
+# See tools/vscode-extension/PUBLISH.md for setup.
 name: Release VSCode Extension
 
 on:
@@ -13,7 +13,7 @@ on:
     tags:
       - 'vscode-v*'
 
-  # Allow manual triggering for testing (will publish with the provided version)
+  # Allow manually publishing the provided version
   workflow_dispatch:
     inputs:
       version:
@@ -23,6 +23,9 @@ on:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
 
     steps:
       - name: Checkout code
@@ -63,6 +66,4 @@ jobs:
 
       - name: Publish to VSCode Marketplace
         working-directory: tools/vscode-extension
-        run: npx vsce publish $PRE_RELEASE --no-git-tag-version --baseContentUrl https://github.com/highbyte/dotnet-6502/blob/master/tools/vscode-extension
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: npx vsce publish --oidc $PRE_RELEASE --no-git-tag-version --baseContentUrl https://github.com/highbyte/dotnet-6502/blob/master/tools/vscode-extension
