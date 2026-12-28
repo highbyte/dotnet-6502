@@ -17,6 +17,7 @@ using static Highbyte.DotNet6502.Systems.Tests.SystemConfigurerTests;
 
 namespace Highbyte.DotNet6502.Systems.Tests.Recording;
 
+[Collection(TimingSensitiveCollection.Name)]
 public partial class HostRecordingTests
 {
     [Fact]
