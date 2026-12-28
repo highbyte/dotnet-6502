@@ -5,6 +5,7 @@ using Highbyte.DotNet6502.Systems.Timing;
 
 namespace Highbyte.DotNet6502.Systems.Tests;
 
+[Collection(TimingSensitiveCollection.Name)]
 public class BrowserFrameTimerTests
 {
     [Fact]
