@@ -29,6 +29,7 @@ public class C64D64ContentLoaderTests
     public async Task LoadBytesAsync_DirectLoad_LoadsPrgBodyIntoMemory()
     {
         var c64 = BuildC64();
+        c64.Mem[PrgLoadAddress + 3] = 0x42; // The byte after the program must stay untouched.
         var d64Bytes = BuildSyntheticD64();
         var programInfo = new C64DownloadProgramInfo(
             displayName: "synthetic",
@@ -44,6 +45,7 @@ public class C64D64ContentLoaderTests
         Assert.Equal(0xEA, c64.Mem[PrgLoadAddress]);
         Assert.Equal(0xEA, c64.Mem[PrgLoadAddress + 1]);
         Assert.Equal(0x60, c64.Mem[PrgLoadAddress + 2]);
+        Assert.Equal(0x42, c64.Mem[PrgLoadAddress + 3]);
 
         // No disk should be mounted on the direct-load branch.
         var diskDrive = c64.IECBus.Devices.OfType<DiskDrive1541>().Single();
@@ -155,10 +157,10 @@ public class C64D64ContentLoaderTests
 
         // ── File sector (track 1, sector 0) ──────────────────────────────────────────────
         // First two bytes: next track / next sector. nextTrack=0 means "last sector"; in that
-        // case nextSector is the count of payload bytes used in this sector.
+        // case nextSector is the index of the last used byte. The payload starts at index 2.
         var fileOffset = SectorOffset(fileStartTrack, fileStartSector);
         image[fileOffset + 0] = 0x00;                                  // nextTrack = 0 (last)
-        image[fileOffset + 1] = (byte)PrgFileBytes.Length;             // bytes used in this sector
+        image[fileOffset + 1] = (byte)(PrgFileBytes.Length + 1);
         Array.Copy(PrgFileBytes, 0, image, fileOffset + 2, PrgFileBytes.Length);
 
         return image;

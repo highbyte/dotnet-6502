@@ -256,27 +256,14 @@ public class D64DiskImage
             var nextTrack = sectorData[0];
             var nextSector = sectorData[1];
 
-            // If this is the last sector, only read up to the last byte used
-            if (nextTrack == 0)
-            {
-                // Last sector - nextSector contains the number of bytes used in this sector
-                var bytesUsed = nextSector;
-                if (bytesUsed > 0 && bytesUsed <= 254)
-                {
-                    for (int i = 2; i < 2 + bytesUsed; i++)
-                    {
-                        content.Add(sectorData[i]);
-                    }
-                }
-            }
-            else
-            {
-                // Not the last sector - add all data bytes (2-255)
-                for (int i = 2; i < 256; i++)
-                {
-                    content.Add(sectorData[i]);
-                }
-            }
+            // The final link stores the last used byte index. Payload starts at index 2,
+            // so 1 marks an empty sector and 255 marks a full one.
+            var bytesUsed = nextTrack == 0 ? nextSector - 1 : 254;
+            if (bytesUsed < 0)
+                throw new InvalidDataException($"Invalid final sector marker 0 at track {track}, sector {sector}.");
+
+            for (int i = 2; i < 2 + bytesUsed; i++)
+                content.Add(sectorData[i]);
 
             track = nextTrack;
             sector = nextSector;
